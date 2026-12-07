@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102b50">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Math315">
+<title>155 Rumus Matematika SMP - Math315</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
+<script src="pwa-register.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/contrib/auto-render.min.js" defer></script>
+<style>
+  *{box-sizing:border-box}
+  :root{
+    --navy:#102b50;
+    --blue:#1766a5;
+    --bg:#f1f5fb;
+    --card:#ffffff;
+    --text:#183153;
+    --muted:#61748d;
+    --border:#e1e9f4;
+  }
+  body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.55;
+  }
+  header{
+    background:linear-gradient(135deg,#102b50,#1766a5);
+    color:#fff;
+    padding:18px 18px 28px;
+    border-radius:0 0 24px 24px;
+  }
+  .topbar{
+    max-width:780px;
+    margin:0 auto 12px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+  }
+  .back-btn{
+    color:#d8ecff;
+    text-decoration:none;
+    font-size:13.5px;
+    font-weight:bold;
+    padding:6px 10px;
+    border-radius:8px;
+    background:rgba(255,255,255,0.12);
+  }
+  .badge-offline{
+    font-size:11.5px;
+    font-weight:bold;
+    color:#dff5e9;
+    background:rgba(22,150,91,0.35);
+    border:1px solid rgba(169,235,198,0.45);
+    padding:4px 10px;
+    border-radius:999px;
+  }
+  .hero{
+    max-width:780px;
+    margin:0 auto;
+    text-align:center;
+  }
+  .hero h1{
+    margin:4px 0 6px;
+    font-size:23px;
+  }
+  .hero p{
+    margin:0;
+    font-size:13.5px;
+    color:#dcecff;
+  }
+  main{
+    max-width:780px;
+    margin:16px auto 40px;
+    padding:0 16px;
+  }
+  .controls{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:14px;
+    margin-bottom:16px;
+    box-shadow:0 4px 14px rgba(16,43,80,0.06);
+  }
+  .search-input{
+    width:100%;
+    padding:11px 14px;
+    border:1.5px solid #cbd8ea;
+    border-radius:10px;
+    font-size:14.5px;
+    color:var(--text);
+    outline:none;
+  }
+  .search-input:focus{
+    border-color:var(--blue);
+  }
+  .chips{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:12px;
+  }
+  .chip{
+    border:1px solid var(--border);
+    background:#f7faff;
+    color:var(--text);
+    border-radius:999px;
+    padding:6px 12px;
+    font-size:12.5px;
+    font-weight:bold;
+    cursor:pointer;
+  }
+  .chip.active{
+    background:var(--blue);
+    border-color:var(--blue);
+    color:#fff;
+  }
+  .meta-count{
+    margin-top:10px;
+    font-size:12.5px;
+    color:var(--muted);
+    font-weight:bold;
+  }
+  .card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:16px;
+    margin-bottom:12px;
+    box-shadow:0 4px 14px rgba(16,43,80,0.05);
+  }
+  .card-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:10px;
+    margin-bottom:6px;
+  }
+  .card-title{
+    margin:0;
+    font-size:16.5px;
+    color:var(--navy);
+  }
+  .card-tag{
+    flex-shrink:0;
+    font-size:11px;
+    font-weight:bold;
+    background:#e8f3ff;
+    color:var(--blue);
+    padding:3px 9px;
+    border-radius:999px;
+  }
+  .card-sub{
+    font-size:12.5px;
+    color:var(--muted);
+    margin-bottom:10px;
+  }
+  .formula-box{
+    background:#f7faff;
+    border:1px solid #dde8f6;
+    border-radius:10px;
+    padding:10px 12px;
+    overflow-x:auto;
+    margin-bottom:12px;
+    font-size:15px;
+  }
+  .btn-open{
+    width:100%;
+    border:none;
+    background:var(--blue);
+    color:#fff;
+    padding:11px 14px;
+    border-radius:10px;
+    font-size:13.5px;
+    font-weight:bold;
+    cursor:pointer;
+  }
+  .detail-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:20px;
+    box-shadow:0 6px 20px rgba(16,43,80,0.08);
+  }
+  .detail-num{
+    font-size:12px;
+    font-weight:bold;
+    color:var(--blue);
+    letter-spacing:1px;
+    text-transform:uppercase;
+  }
+  .detail-title{
+    margin:4px 0 4px;
+    font-size:21px;
+    color:var(--navy);
+  }
+  .section-label{
+    margin:18px 0 6px;
+    font-size:12px;
+    font-weight:bold;
+    letter-spacing:0.6px;
+    color:var(--blue);
+    text-transform:uppercase;
+  }
+  .step-item{
+    background:#f8fbff;
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:10px 12px;
+    margin-bottom:8px;
+  }
+  .step-text{
+    font-size:14px;
+    color:#2c425f;
+    margin-bottom:4px;
+  }
+  .step-tex{
+    overflow-x:auto;
+    padding-top:4px;
+  }
+  .answer-box{
+    background:#e7f8ed;
+    border:1.5px solid #9bdcb4;
+    border-radius:12px;
+    padding:12px 14px;
+    color:#115737;
+    font-weight:bold;
+    overflow-x:auto;
+  }
+  .detail-nav{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:20px;
+  }
+  .btn-nav{
+    flex:1;
+    min-width:120px;
+    border:1px solid #cbd8ea;
+    background:#f7faff;
+    color:var(--navy);
+    padding:11px 12px;
+    border-radius:10px;
+    font-size:13.5px;
+    font-weight:bold;
+    cursor:pointer;
+  }
+  .btn-nav.primary{
+    background:var(--navy);
+    border-color:var(--navy);
+    color:#fff;
+  }
+  .btn-nav:disabled{
+    opacity:0.45;
+    cursor:not-allowed;
+  }
+  .empty{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:22px;
+    text-align:center;
+    color:var(--muted);
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <a class="back-btn" href="index.html">← Menu Utama</a>
+    <span class="badge-offline">155 Rumus Terbuka</span>
+  </div>
+  <div class="hero">
+    <h1>155 Rumus Matematika SMP</h1>
+    <p id="heroSub">Memuat kumpulan rumus dan contoh soal...</p>
+  </div>
+</header>
+
+<main>
+  <div id="listView">
+    <div class="controls">
+      <input type="search" id="searchInput" class="search-input" placeholder="Cari nama rumus, topik, atau materi (mis. Pythagoras, pecahan, luas)...">
+      <div class="chips" id="elementChips"></div>
+      <div class="meta-count" id="metaCount">Memuat data...</div>
+    </div>
+    <div id="formulaList"></div>
+  </div>
+
+  <div id="detailView" hidden></div>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  var ALL_FORMULAS = [];
+  var FILTERED = [];
+  var activeElement = 'Semua';
+  var searchQuery = '';
+
+  function esc(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function renderMath(el) {
+    if (!el || typeof window.renderMathInElement !== 'function') return;
+    try {
+      window.renderMathInElement(el, {
+        delimiters: [
+          { left: '$$', right: '$$', display: true },
+          { left: '$', right: '$', display: false }
+        ],
+        throwOnError: false
+      });
+    } catch (e) {
+      console.warn('KaTeX render warn:', e);
+    }
+  }
+
+  function renderChips(summary) {
+    var chipsEl = document.getElementById('elementChips');
+    var items = [{ elemen: 'Semua', jumlah: ALL_FORMULAS.length }].concat(summary || []);
+    chipsEl.innerHTML = items.map(function (it) {
+      var cls = it.elemen === activeElement ? 'chip active' : 'chip';
+      return '<button type="button" class="' + cls + '" data-el="' + esc(it.elemen) + '">' +
+        esc(it.elemen) + ' (' + it.jumlah + ')</button>';
+    }).join('');
+  }
+
+  function applyFilter() {
+    var q = searchQuery.trim().toLowerCase();
+    FILTERED = ALL_FORMULAS.filter(function (f) {
+      if (activeElement !== 'Semua' && f.elemen !== activeElement) return false;
+      if (!q) return true;
+      var hay = [f.nomor, f.nama, f.elemen, f.subelemen, f.keterangan].join(' ').toLowerCase();
+      return hay.indexOf(q) !== -1;
+    });
+    renderList();
+  }
+
+  function renderList() {
+    var listEl = document.getElementById('formulaList');
+    var countEl = document.getElementById('metaCount');
+    countEl.textContent = 'Menampilkan ' + FILTERED.length + ' dari ' + ALL_FORMULAS.length + ' rumus';
+
+    if (!FILTERED.length) {
+      listEl.innerHTML = '<div class="empty">Tidak ada rumus yang cocok dengan pencarian Anda.</div>';
+      return;
+    }
+
+    listEl.innerHTML = FILTERED.map(function (f) {
+      return '<article class="card">' +
+        '<div class="card-head">' +
+          '<h2 class="card-title">' + esc(f.nomor) + '. ' + esc(f.nama) + '</h2>' +
+          '<span class="card-tag">' + esc(f.elemen) + '</span>' +
+        '</div>' +
+        '<div class="card-sub">' + esc(f.subelemen) + '</div>' +
+        '<div class="formula-box">$$' + esc(f.rumus) + '$$</div>' +
+        '<button type="button" class="btn-open" data-nomor="' + esc(f.nomor) + '">Buka Contoh Soal &amp; Pembahasan →</button>' +
+      '</article>';
+    }).join('');
+
+    renderMath(listEl);
+  }
+
+  function showDetail(nomor) {
+    var idx = FILTERED.findIndex(function (item) { return item.nomor === nomor; });
+    if (idx === -1) {
+      idx = ALL_FORMULAS.findIndex(function (item) { return item.nomor === nomor; });
+    }
+    var list = FILTERED.length ? FILTERED : ALL_FORMULAS;
+    var f = list[idx];
+    if (!f) return;
+
+    var prev = idx > 0 ? list[idx - 1] : null;
+    var next = idx < list.length - 1 ? list[idx + 1] : null;
+
+    var contoh = f.contoh || {};
+    var langkah = Array.isArray(contoh.langkah) ? contoh.langkah : [];
+    var langkahHtml = langkah.map(function (st, i) {
+      return '<div class="step-item">' +
+        '<div class="step-text"><strong>Langkah ' + (i + 1) + ':</strong> ' + esc(st.teks) + '</div>' +
+        (st.tex ? '<div class="step-tex">$$' + esc(st.tex) + '$$</div>' : '') +
+      '</div>';
+    }).join('');
+
+    var detailEl = document.getElementById('detailView');
+    detailEl.innerHTML =
+      '<div class="detail-card">' +
+        '<div class="detail-num">Rumus #' + esc(f.nomor) + ' · ' + esc(f.elemen) + '</div>' +
+        '<h2 class="detail-title">' + esc(f.nama) + '</h2>' +
+        '<div class="card-sub">' + esc(f.subelemen) + '</div>' +
+
+        '<div class="section-label">Rumus Matematika</div>' +
+        '<div class="formula-box">$$' + esc(f.rumus) + '$$</div>' +
+
+        (f.keterangan ? '<div class="section-label">Keterangan</div><div>' + esc(f.keterangan) + '</div>' : '') +
+        (contoh.soal ? '<div class="section-label">Contoh Soal</div><div>' + esc(contoh.soal) + '</div>' : '') +
+        (langkahHtml ? '<div class="section-label">Pembahasan</div>' + langkahHtml : '') +
+        (contoh.jawaban ? '<div class="section-label">Jawaban</div><div class="answer-box">$$' + esc(contoh.jawaban) + '$$</div>' : '') +
+
+        '<div class="detail-nav">' +
+          '<button type="button" class="btn-nav" id="btnPrevFormula"' + (prev ? ' data-nomor="' + esc(prev.nomor) + '"' : ' disabled') + '>← Sebelumnya</button>' +
+          '<button type="button" class="btn-nav primary" id="btnBackList">Daftar Rumus</button>' +
+          '<button type="button" class="btn-nav" id="btnNextFormula"' + (next ? ' data-nomor="' + esc(next.nomor) + '"' : ' disabled') + '>Berikutnya →</button>' +
+        '</div>' +
+      '</div>';
+
+    document.getElementById('listView').hidden = true;
+    detailEl.hidden = false;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    renderMath(detailEl);
+  }
+
+  function showList() {
+    document.getElementById('detailView').hidden = true;
+    document.getElementById('listView').hidden = false;
+  }
+
+  document.getElementById('elementChips').addEventListener('click', function (e) {
+    var btn = e.target.closest('.chip');
+    if (!btn) return;
+    activeElement = btn.getAttribute('data-el') || 'Semua';
+    var buttons = document.querySelectorAll('#elementChips .chip');
+    buttons.forEach(function (b) {
+      b.classList.toggle('active', b === btn);
+    });
+    applyFilter();
+  });
+
+  document.getElementById('searchInput').addEventListener('input', function (e) {
+    searchQuery = e.target.value || '';
+    applyFilter();
+  });
+
+  document.getElementById('formulaList').addEventListener('click', function (e) {
+    var btn = e.target.closest('.btn-open');
+    if (!btn) return;
+    showDetail(Number(btn.getAttribute('data-nomor')));
+  });
+
+  document.getElementById('detailView').addEventListener('click', function (e) {
+    if (e.target.id === 'btnBackList') {
+      showList();
+      return;
+    }
+    var navBtn = e.target.closest('[data-nomor]');
+    if (navBtn && !navBtn.disabled) {
+      showDetail(Number(navBtn.getAttribute('data-nomor')));
+    }
+  });
+
+  async function init() {
+    try {
+      var res = await fetch('data/rumus-smp.json');
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      var data = await res.json();
+      ALL_FORMULAS = Array.isArray(data.rumus) ? data.rumus : [];
+      document.getElementById('heroSub').textContent = data.judul || 'Kumpulan Rumus Matematika SMP/MTs';
+      renderChips(data.ringkasan_per_elemen || []);
+      applyFilter();
+    } catch (err) {
+      document.getElementById('metaCount').textContent = 'Gagal memuat data rumus.';
+      document.getElementById('formulaList').innerHTML =
+        '<div class="empty">Gagal memuat <code>data/rumus-smp.json</code>: ' + esc(err.message) + '</div>';
+    }
+  }
+
+  window.addEventListener('DOMContentLoaded', init);
+})();
+</script>
+</body>
+</html>

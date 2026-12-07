@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102b50">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Math315">
+<title>Portal Matematika - Math315</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script src="pwa-register.js" defer></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="auth.js"></script>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f1f5fb;
+ color:#183153;
+}
+header{
+ background:linear-gradient(135deg,#102b50,#1766a5);
+ color:white;
+ text-align:center;
+ padding:40px 20px 48px;
+ border-radius:0 0 28px 28px;
+}
+.logo{
+ font-size:13px;
+ letter-spacing:3px;
+ font-weight:bold;
+ color:#a9d8ff;
+}
+h1{
+ font-size:28px;
+ margin:14px 0 8px;
+}
+header p{
+ font-size:14px;
+ line-height:1.5;
+ color:#dcecff;
+ margin:0 auto;
+ max-width:480px;
+}
+
+main{
+ max-width:650px;
+ margin:-24px auto 0;
+ padding:0 18px 35px;
+}
+
+/* User Profile & Auth Status Card */
+.auth-status-card{
+ background:white;
+ border-radius:18px;
+ padding:16px 20px;
+ margin-bottom:20px;
+ box-shadow:0 6px 18px rgba(24,49,83,0.08);
+ border:1px solid #e4ebf4;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ flex-wrap:wrap;
+ gap:12px;
+}
+.auth-left{
+ display:flex;
+ align-items:center;
+ gap:12px;
+}
+.auth-avatar{
+ width:42px;
+ height:42px;
+ border-radius:12px;
+ background:#e8f3ff;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:22px;
+}
+.auth-title{
+ font-size:14px;
+ font-weight:bold;
+ color:#102b50;
+ margin-bottom:2px;
+}
+.auth-sub{
+ font-size:12px;
+ color:#61748d;
+ display:flex;
+ align-items:center;
+ gap:6px;
+}
+.badge-status{
+ display:inline-block;
+ padding:2px 8px;
+ border-radius:12px;
+ font-size:11px;
+ font-weight:bold;
+}
+.badge-prem{
+ background:#fff3cd;
+ color:#856404;
+}
+.badge-reg{
+ background:#e2eaf4;
+ color:#2d4360;
+}
+.auth-actions{
+ display:flex;
+ align-items:center;
+ gap:8px;
+}
+.btn-auth{
+ display:inline-block;
+ padding:8px 14px;
+ font-size:12.5px;
+ font-weight:bold;
+ border-radius:10px;
+ text-decoration:none;
+ border:none;
+ cursor:pointer;
+ transition:background 0.2s;
+}
+.btn-auth-primary{
+ background:#1766a5;
+ color:white;
+}
+.btn-auth-gold{
+ background:#e69500;
+ color:white;
+}
+.btn-auth-outline{
+ background:#f0f4f9;
+ color:#475b75;
+}
+
+.intro{
+ text-align:center;
+ font-size:16px;
+ font-weight:bold;
+ margin:24px 0 16px;
+ color:#354a67;
+ letter-spacing:0.5px;
+}
+.card{
+ background:white;
+ border-radius:20px;
+ padding:24px;
+ margin-bottom:18px;
+ box-shadow:0 5px 20px #18315312;
+ border:1px solid #e4ebf4;
+}
+.card-top{
+ display:flex;
+ align-items:center;
+ gap:16px;
+}
+.emoji{
+ width:65px;
+ height:65px;
+ border-radius:17px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:34px;
+ background:#e8f3ff;
+}
+.sd .emoji{background:#e7f8ed}
+h2{margin:0 0 8px;font-size:22px}
+.desc{color:#718096;font-size:14px}
+.count{
+ font-size:14px;
+ font-weight:bold;
+ margin:20px 0;
+ color:#1766a5;
+}
+.btn{
+ display:block;
+ text-decoration:none;
+ text-align:center;
+ background:#1766a5;
+ color:white;
+ padding:15px;
+ border-radius:12px;
+ font-weight:bold;
+ font-size:15px;
+}
+.sd .btn{background:#16965b}
+footer{
+ text-align:center;
+ color:#8290a3;
+ font-size:12px;
+ padding:20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">MATH315</div>
+ <h1>PORTAL MATEMATIKA</h1>
+ <p>Belajar, Berlatih, dan Kuasai Matematika.<br>
+ Pilih jenjang pendidikanmu untuk mulai belajar.</p>
+</header>
+
+<main>
+ <!-- STATUS AKUN & LOGIN -->
+ <div class="auth-status-card" id="authStatusCard">
+   <div class="auth-left">
+     <div class="auth-avatar" id="authAvatar">👤</div>
+     <div>
+       <div class="auth-title" id="authTitle">Memeriksa Akun...</div>
+       <div class="auth-sub" id="authSub">Silakan tunggu sebentar</div>
+     </div>
+   </div>
+   <div class="auth-actions" id="authActions">
+     <a href="login.html?redirect=index.html" class="btn-auth btn-auth-primary">🔑 Masuk / Daftar</a>
+   </div>
+ </div>
+
+ <div class="auth-status-card" id="pwaInstallBanner" hidden>
+   <div class="auth-left">
+     <div class="auth-avatar">📲</div>
+     <div>
+       <div class="auth-title">Pasang Aplikasi Math315</div>
+       <div class="auth-sub">Bisa dibuka langsung dari Layar Utama &amp; lebih cepat</div>
+     </div>
+   </div>
+   <div class="auth-actions">
+     <button type="button" id="pwaInstallBtn" class="btn-auth btn-auth-primary">Pasang PWA</button>
+   </div>
+ </div>
+
+ <div class="intro">PILIH MATERI BELAJAR</div>
+
+ <section class="card sd">
+  <div class="card-top">
+   <div class="emoji">📗</div>
+   <div>
+    <h2>Matematika SD</h2>
+    <div class="desc">SD / MI · Kelas 6</div>
+   </div>
+  </div>
+  <div class="count">120 SOAL LATIHAN</div>
+  <a class="btn" href="soalsd.html">MULAI BELAJAR SD →</a>
+ </section>
+
+ <section class="card">
+  <div class="card-top">
+   <div class="emoji" style="background:#e6f7f5">📄</div>
+   <div>
+    <h2>Soal TKA SMP (Diknas)</h2>
+    <div class="desc">SMP / MTs · Latihan TKA</div>
+   </div>
+  </div>
+  <div class="count" style="color:#0d9488">SOAL &amp; PEMBAHASAN DIKNAS</div>
+  <a class="btn" style="background:#0d9488" href="smpdiknasdoc.html">MULAI TKA SMP (DIKNAS) →</a>
+ </section>
+
+ <section class="card" style="border:2px solid #1766a5;">
+  <div class="card-top">
+   <div class="emoji">📐</div>
+   <div>
+    <h2>155 Rumus Matematika SMP</h2>
+    <div class="desc">Kisi-Kisi TKA SMP · Rumus, Contoh &amp; Pembahasan</div>
+   </div>
+  </div>
+  <div class="count">155 RUMUS &amp; CONTOH SOAL</div>
+  <a class="btn" href="rumus-smp.html">BUKA 155 RUMUS SMP →</a>
+ </section>
+
+ <section class="card">
+  <div class="card-top">
+   <div class="emoji">📘</div>
+   <div>
+    <h2>Matematika SMP</h2>
+    <div class="desc">SMP / MTs · Kelas 9</div>
+   </div>
+  </div>
+  <div class="count">150–155 SOAL LATIHAN</div>
+  <a class="btn" href="soal.html">MULAI BELAJAR SMP →</a>
+ </section>
+
+ <section class="card" style="border:2px solid #c0392b;">
+  <div class="card-top">
+   <div class="emoji" style="background:#fdecea;">🏛️</div>
+   <div>
+    <h2>Latihan CPNS</h2>
+    <div class="desc">Seleksi CPNS · TWK, TIU, TKP</div>
+   </div>
+  </div>
+  <div class="count" style="color:#c0392b;">SOAL LATIHAN CPNS TERBARU</div>
+  <a class="btn" style="background:#c0392b;" href="cpnsbaru1.html">MULAI LATIHAN CPNS →</a>
+ </section>
+</main>
+
+<footer>
+ Math315 · Portal Belajar Matematika
+</footer>
+
+<script>
+MathAuth.onStateChange(function(st) {
+  var avatar = document.getElementById('authAvatar');
+  var title = document.getElementById('authTitle');
+  var sub = document.getElementById('authSub');
+  var actions = document.getElementById('authActions');
+
+  if (st.user || st.isPremium) {
+    avatar.textContent = st.isPremium ? '👑' : '🎓';
+    title.textContent = 'Halo, ' + MathAuth.getUserName();
+    
+    if (st.isPremium) {
+      var expStr = st.premiumUntil ? ' · s/d ' + new Date(st.premiumUntil).toLocaleDateString('id-ID', {day:'numeric',month:'short'}) : '';
+      sub.innerHTML = '<span class="badge-status badge-prem">👑 Premium Aktif' + expStr + '</span>';
+      actions.innerHTML = '<button type="button" class="btn-auth btn-auth-outline" onclick="logoutConfirm()">Keluar</button>';
+    } else {
+      sub.innerHTML = '<span class="badge-status badge-reg">Akun Reguler</span> <a href="login.html?tab=tab-voucher&redirect=index.html" style="font-size:12px;color:#1766a5;text-decoration:none;">(Punya Voucher?)</a>';
+      actions.innerHTML = '<a href="login.html?tab=tab-voucher&redirect=index.html" class="btn-auth btn-auth-gold">🎫 Voucher</a><button type="button" class="btn-auth btn-auth-outline" onclick="logoutConfirm()">Keluar</button>';
+    }
+  } else {
+    avatar.textContent = '🔒';
+    title.textContent = 'Belum Masuk';
+    sub.innerHTML = 'Masuk untuk membuka seluruh pembahasan';
+    actions.innerHTML = '<a href="login.html?redirect=index.html" class="btn-auth btn-auth-primary">🔑 Masuk / Daftar</a>';
+  }
+});
+
+function logoutConfirm() {
+  if (confirm('Yakin ingin keluar dari akun?')) {
+    MathAuth.logout();
+  }
+}
+
+(function checkPaymentReturn() {
+  try {
+    var params = new URLSearchParams(window.location.search);
+    if (params.get('payment') === 'success') {
+      params.delete('payment');
+      var cleanUrl = window.location.pathname + (params.toString() ? '?' + params.toString() : '');
+      window.history.replaceState({}, '', cleanUrl);
+    }
+  } catch (e) {}
+})();
+
+</script>
+
+</body>
+</html>

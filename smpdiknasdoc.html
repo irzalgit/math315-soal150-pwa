@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102b50">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Math315">
+<title>Soal TKA Matematika SMP</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script src="pwa-register.js" defer></script>
+<style>
+:root{--bg:#f5f6fa;--card:#fff;--tx:#1d2433;--mu:#6b7488;--bd:#e1e5ee;--pr:#2f6bff;--ok:#1a9d5c;--okbg:#e5f6ed;--no:#d6403a;--nobg:#fdeceb;--wr:#b7791f;--wrbg:#fff6e0}
+@media (prefers-color-scheme:dark){:root{--bg:#12151c;--card:#1b2030;--tx:#e8ebf3;--mu:#98a2b8;--bd:#2c3347;--pr:#6b95ff;--ok:#43c985;--okbg:#14301f;--no:#ff7b74;--nobg:#3a1c1b;--wr:#f0b95a;--wrbg:#33290f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:1.3rem;margin:4px 0}
+.sub{color:var(--mu);font-size:.9rem;margin:0 0 12px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--bd);margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chip{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:999px;padding:5px 12px;font-size:.85rem;cursor:pointer}
+.chip.on{background:var(--pr);border-color:var(--pr);color:#fff}
+.score{flex-wrap:wrap;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.9rem;color:var(--mu)}
+button.main{background:var(--pr);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-size:.9rem;cursor:pointer}
+button.ghost{background:transparent;color:var(--pr);border:1px solid var(--pr);border-radius:10px;padding:6px 12px;font-size:.85rem;cursor:pointer}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin:12px 0}
+.card.good{border-color:var(--ok)}.card.bad{border-color:var(--no)}
+.head{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:6px}
+.no{font-weight:700}
+.tags{display:flex;flex-wrap:wrap;gap:6px;font-size:.72rem}
+.tag{background:var(--bg);border:1px solid var(--bd);border-radius:6px;padding:1px 7px;color:var(--mu)}
+.komp{font-size:.8rem;color:var(--mu);margin:0 0 8px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--bd);border-radius:10px;padding:9px 11px;margin:7px 0;cursor:pointer}
+.opt input{margin-top:5px}
+.opt.right{background:var(--okbg);border-color:var(--ok)}
+.opt.wrong{background:var(--nobg);border-color:var(--no)}
+table.kat{width:100%;border-collapse:collapse;font-size:.95rem}
+table.kat td,table.kat th{border:1px solid var(--bd);padding:8px;vertical-align:top}
+table.kat th{background:var(--bg);font-size:.8rem}
+table.kat td.c{text-align:center;width:64px}
+tr.right td{background:var(--okbg)}tr.wrong td{background:var(--nobg)}
+.note{background:var(--wrbg);color:var(--wr);border-radius:10px;padding:8px 11px;font-size:.85rem;margin:8px 0}
+.res{margin-top:10px;font-size:.9rem}
+.res .k{font-weight:700}
+.bahas{background:var(--bg);border-radius:10px;padding:9px 11px;margin-top:8px;font-size:.9rem}
+pre{background:var(--bg);border-radius:8px;padding:8px;overflow:auto;font-size:.9rem;margin:6px 0}
+.dis{opacity:.75}
+.lk{display:flex;gap:10px;align-items:flex-start;margin:8px 0;line-height:1.55}
+.lk .n{flex:0 0 auto;background:var(--pr);color:#fff;border-radius:8px;padding:1px 8px;font-size:.78rem;font-weight:700;margin-top:2px;white-space:nowrap}
+.lk.jw .n{background:var(--ok)}
+.lk.jw{border-top:1px dashed var(--bd);padding-top:8px;font-weight:600}
+.info{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:.9rem}
+.info.baru{border-color:var(--pr);background:var(--okbg)}
+.info .act{margin:8px 0 2px;display:flex;flex-wrap:wrap;gap:6px}
+.info .meta{color:var(--mu);font-size:.78rem;margin-top:4px}
+.tag.nb{background:var(--pr);border-color:var(--pr);color:#fff;font-weight:700}
+.card.baru{border-left:4px solid var(--pr)}
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+.dlg[hidden]{display:none}
+.dlg .box{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:16px;padding:16px;max-width:460px;width:100%;max-height:92vh;overflow:auto}
+.dlg h2{margin:0 0 8px;font-size:1.1rem}
+.dlg fieldset{border:1px solid var(--bd);border-radius:12px;margin:10px 0;padding:6px 10px}
+.dlg legend{font-size:.8rem;color:var(--mu);padding:0 6px}
+.rd{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer}
+.rd input{margin-top:5px}
+.rd small{display:block;color:var(--mu);font-size:.8rem}
+.dlg .hint{font-size:.82rem;color:var(--mu);margin:8px 0}
+.dlg .act{display:flex;gap:8px;justify-content:flex-end}
+#cetak{display:none}
+@media print{
+  @page{size:A4;margin:14mm}
+  html,body{background:#fff!important;color:#000!important}
+  .wrap,.dlg{display:none!important}
+  #cetak{display:block;font:11.5pt/1.5 'Times New Roman',Georgia,serif;color:#000;background:#fff}
+  #cetak .pjud{text-align:center;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:12px}
+  #cetak h1{font-size:15pt;margin:0}#cetak h2{font-size:12pt;margin:2px 0;font-weight:600}
+  #cetak .pmeta{font-size:9.5pt;color:#444}
+  #cetak .pnama{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-size:10.5pt;text-align:left}
+  #cetak .ps{break-inside:avoid;page-break-inside:avoid;margin:0 0 12px;padding-bottom:8px;border-bottom:1px dotted #999}
+  #cetak .ph{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:3px}
+  #cetak .pm{font-size:8.5pt;color:#555}
+  #cetak .pt p{margin:3px 0}
+  #cetak .pp{font-size:9.5pt;font-style:italic;color:#444;margin:3px 0}
+  #cetak .po{display:flex;gap:8px;margin:2px 0 2px 6px}
+  #cetak .pb{flex:0 0 auto;min-width:34px}
+  #cetak table{border-collapse:collapse;width:100%;margin:4px 0}
+  #cetak td,#cetak th{border:1px solid #444;padding:3px 7px;vertical-align:top;font-size:10.5pt}
+  #cetak th{background:#eee}
+  #cetak td.c{text-align:center}
+  #cetak pre{font:10.5pt/1.3 monospace;margin:4px 0}
+  #cetak .pbh{margin-top:6px;padding:6px 9px;border:1px solid #888;background:#f4f4f4;border-radius:4px}
+  #cetak .pbh p{margin:2px 0}#cetak .pbh ol{margin:2px 0 2px 20px;padding:0}#cetak .pbh li{margin:1px 0}
+}
+.nilai{display:flex;align-items:center;gap:14px;margin:4px 0 6px}
+.nilai .angka{font-size:2.6rem;font-weight:800;line-height:1;color:var(--pr);min-width:76px;text-align:center}
+.mu{color:var(--mu);font-size:.85rem}
+.hpesan{margin:6px 0 10px;font-size:.92rem}
+.hjud{font-size:.8rem;color:var(--mu);font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin:12px 0 6px}
+.hrow{margin:6px 0}
+.hn{display:flex;justify-content:space-between;font-size:.88rem;margin-bottom:3px}
+.hb{height:9px;background:var(--bg);border:1px solid var(--bd);border-radius:6px;overflow:hidden}
+.hb i{display:block;height:100%;background:var(--ok)}
+.hchips{display:flex;flex-wrap:wrap;gap:6px}
+#hsl .box{max-width:520px}
+#hsl .act{margin-top:14px}
+footer{color:var(--mu);font-size:.8rem;text-align:center;margin:20px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div style="margin-bottom:8px;"><a href="index.html" style="color:var(--pr);text-decoration:none;font-weight:700;font-size:.9rem;">← Menu Utama</a></div>
+<h1>Soal TKA Matematika SMP/MTs</h1>
+<p class="sub" id="subjudul">43 soal prediksi TKA Matematika SMP/MTs &middot; PG, PG Kompleks (pilih semua benar), dan Benar/Salah</p>
+<div id="info"></div>
+<div class="bar">
+  <div class="chips" id="fTipe"></div>
+  <div class="chips" id="fSub"></div>
+  <div class="score"><span id="skor">Belum ada jawaban diperiksa</span><span><button class="main" id="btnHasil" hidden>Lihat hasil</button> <button class="ghost" id="btnPdf">Unduh PDF</button> <button class="ghost" id="reset">Ulangi</button> <button class="main" id="cekAll">Periksa semua</button></span></div>
+</div>
+<div id="list"></div>
+<footer>Soal prediksi disusun sendiri mengikuti pola dan sub kompetensi Kerangka Asesmen TKA SMP/MTs Sederajat (Pusmendik); angka dan konteks diubah, bukan soal resmi Kemendikdasmen.</footer>
+</div>
+
+<div id="cetak"></div>
+<div class="dlg" id="hsl" hidden>
+ <div class="box" role="dialog" aria-modal="true" aria-labelledby="hslJudul">
+  <h2 id="hslJudul">Hasil Latihan</h2>
+  <div id="hslIsi"></div>
+  <div class="act"><button class="ghost" id="hslUlang">Ulangi dari awal</button> <button class="main" id="hslTutup">Tutup</button></div>
+ </div>
+</div>
+<div class="dlg" id="dlg" hidden>
+ <div class="box" role="dialog" aria-modal="true" aria-labelledby="dlgJudul">
+  <h2 id="dlgJudul">Unduh PDF</h2>
+  <fieldset><legend>Isi PDF</legend>
+   <label class="rd"><input type="radio" name="isi" value="soal" checked><span><b>Soal saja</b><small>Untuk dikerjakan siswa, ada kolom nama dan kelas.</small></span></label>
+   <label class="rd"><input type="radio" name="isi" value="kunci"><span><b>Soal dan kunci jawaban</b><small>Kunci ditaruh di halaman terakhir.</small></span></label>
+   <label class="rd"><input type="radio" name="isi" value="bahas"><span><b>Soal, kunci, dan pembahasan</b><small>Pembahasan langkah demi langkah di bawah tiap soal.</small></span></label>
+  </fieldset>
+  <fieldset><legend>Soal yang dimasukkan</legend>
+   <label class="rd"><input type="radio" name="cakupan" value="semua" checked><span id="cSemua"></span></label>
+   <label class="rd"><input type="radio" name="cakupan" value="filter"><span id="cFilter"></span></label>
+   <label class="rd" id="rBaru"><input type="radio" name="cakupan" value="baru"><span id="cBaru"></span></label>
+  </fieldset>
+  <p class="hint">Di jendela yang muncul, pilih <b>Simpan sebagai PDF</b> (Save as PDF) sebagai printer, lalu tekan Simpan.</p>
+  <div class="act"><button class="main" id="buatPdf">Buat PDF</button> <button class="ghost" id="batalPdf">Batal</button></div>
+ </div>
+</div>
+<script>
+
+const LK=(steps,jawab)=>steps.map((t,i)=>'<div class="lk"><span class="n">Langkah '+(i+1)+'</span><span>'+t+'</span></div>').join('')+'<div class="lk jw"><span class="n">Jawaban</span><span>'+jawab+'</span></div>';
+
+
+const ELEMEN={'Bilangan Real':'Bilangan','Laju Perubahan':'Bilangan','Bentuk Aljabar':'Aljabar','Persamaan dan Pertidaksamaan Linier':'Aljabar','Fungsi':'Aljabar','Barisan dan Deret':'Aljabar','Objek Geometri':'Geometri dan Pengukuran','Pengukuran':'Geometri dan Pengukuran','Transformasi Geometri':'Geometri dan Pengukuran','Data':'Data dan Peluang','Peluang':'Data dan Peluang'};
+const elemenOf=q=>q.elemen||ELEMEN[q.sub]||'Bilangan';
+const TIPE={PG:'Pilihan Ganda',MCMA:'PG Kompleks',KAT:'Benar/Salah'};
+const L='ABCDEFGH';
+const state={tipe:'Semua',sub:'Semua'};
+let DATA=null,Q=[];
+const KEY_SEEN='smpdiknas_soal_dilihat';
+let seen=null,baruIds=new Set(),pesanCek='';
+function bacaSeen(){try{const v=JSON.parse(localStorage.getItem(KEY_SEEN));return Array.isArray(v)?v:null}catch(e){return null}}
+function simpanSeen(ids){try{localStorage.setItem(KEY_SEEN,JSON.stringify(ids))}catch(e){}}
+function bangun(){Q=DATA.soal.map(q=>({...q,ok:true,src:q.src||'Prediksi',bahas:LK(q.langkah||[],q.jawaban||'')}));}
+function hitungBaru(){
+  const all=Q.map(q=>q.no);
+  if(seen===null){seen=all;simpanSeen(all);baruIds=new Set();}   // kunjungan pertama: semua dianggap sudah dilihat
+  else baruIds=new Set(all.filter(n=>!seen.includes(n)));
+}
+function muatData(ok,gagal){
+  const sc=document.createElement('script');
+  sc.src='soal_smp.js?t='+Date.now();   // t= supaya selalu mengambil data terbaru, bukan salinan lama
+  sc.onload=()=>{sc.remove();window.SOAL_SMP&&window.SOAL_SMP.soal?ok(window.SOAL_SMP):gagal()};
+  sc.onerror=()=>{sc.remove();gagal()};
+  document.head.appendChild(sc);
+}
+function cekPembaruan(){
+  const lama=DATA?DATA.versi:null,jmlLama=Q.length;
+  pesanCek='Memeriksa pembaruan...';renderInfo();
+  muatData(d=>{
+    if(d.versi!==lama){
+      DATA=d;bangun();hitungBaru();
+      const tambah=Q.length-jmlLama;
+      pesanCek='Pembaruan ditemukan: versi '+d.versi+(tambah>0?', '+tambah+' soal ditambahkan.':'.');
+    }else pesanCek='Belum ada pembaruan. Soal Anda sudah yang terbaru.';
+    render();
+  },()=>{pesanCek='Tidak bisa memeriksa pembaruan. Periksa koneksi internet lalu coba lagi.';renderInfo();});
+}
+function tandaiDilihat(){seen=Q.map(q=>q.no);simpanSeen(seen);baruIds=new Set();if(state.sub==='Baru')state.sub='Semua';pesanCek='';render();}
+function renderInfo(){
+  const el=document.getElementById('info');if(!el||!DATA)return;
+  const meta='Versi '+DATA.versi+' &middot; diperbarui '+DATA.diperbarui+' &middot; '+Q.length+' soal';
+  let h='';
+  if(baruIds.size){
+    h='<div class="info baru"><b>Ada '+baruIds.size+' soal baru</b> sejak kunjungan terakhir Anda.<div class="act"><button class="main" data-act="lihatbaru">Lihat soal baru</button> <button class="ghost" data-act="dilihat">Tandai sudah dilihat</button> <button class="ghost" data-act="cek">Cek pembaruan</button></div><div class="meta">'+meta+'</div>'+(pesanCek?'<div class="meta">'+pesanCek+'</div>':'')+'</div>';
+  }else{
+    h='<div class="info"><b>Soal sudah yang terbaru.</b> <button class="ghost" data-act="cek">Cek pembaruan</button><div class="meta">'+meta+'</div>'+(pesanCek?'<div class="meta">'+pesanCek+'</div>':'')+'</div>';
+  }
+  el.innerHTML=h;
+  const sj=document.getElementById('subjudul');
+  if(sj)sj.innerHTML=Q.length+' soal prediksi TKA Matematika SMP/MTs &middot; PG, PG Kompleks (pilih semua benar), dan Benar/Salah';
+}
+const ans={};      // no -> jawaban
+const hasil={};    // no -> true/false setelah diperiksa
+
+function kunciText(q){
+  if(q.kunciTeks)return q.kunciTeks;
+  if(q.tipe==='PG')return L[q.kunci]+'. '+(q.opsi[q.kunci]||'');
+  if(q.tipe==='MCMA')return 'Pernyataan '+q.kunci.map(i=>i+1).join(', ');
+  return q.kunci.map(b=>b?'Benar':'Salah').join(' &ndash; ');
+}
+function isRight(q){
+  const a=ans[q.no];
+  if(a===undefined)return false;
+  if(q.tipe==='PG')return a===q.kunci;
+  if(q.tipe==='MCMA'){const s=[...a].sort().join();return s===[...q.kunci].sort().join();}
+  return q.kunci.every((b,i)=>a[i]===b);
+}
+function answered(q){
+  const a=ans[q.no];
+  if(a===undefined)return false;
+  if(q.tipe==='KAT')return q.kunci.every((_,i)=>a[i]!==undefined);
+  if(q.tipe==='MCMA')return a.length>0;
+  return true;
+}
+
+function cardHTML(q){
+  const done=q.no in hasil;
+  const cls='card'+(done?(hasil[q.no]?' good':' bad'):'')+(baruIds.has(q.no)?' baru':'');
+  let h='<div class="'+cls+'" id="q'+q.no+'"><div class="head"><span class="no">Soal '+(q.no-100)+'</span><span class="tags">'+(baruIds.has(q.no)?'<span class="tag nb">BARU</span>':'')+'<span class="tag">'+q.src+'</span><span class="tag">'+TIPE[q.tipe]+'</span><span class="tag">'+q.sub+'</span></span></div>';
+  h+='<p class="komp">'+q.komp+'</p>'+q.teks;
+  if(q.catatan)h+='<div class="note">Catatan: '+q.catatan+'</div>';
+  if(!q.ok){
+    h+='<div class="note"><b>Belum lengkap.</b> '+q.miss+' Soal ini tidak ikut dinilai.</div>';
+    if(q.tipe==='KAT'){
+      h+='<table class="kat dis"><tr><th>Pernyataan</th></tr>'+q.opsi.map((o,i)=>'<tr><td>'+(i+1)+'. '+o+'</td></tr>').join('')+'</table>';
+    }else{
+      h+=q.opsi.map((o,i)=>'<div class="opt dis"><span>'+(q.tipe==='PG'?L[i]+'.':'&#9633;')+'</span><span>'+o+'</span></div>').join('');
+    }
+    h+='<div class="res">Kunci resmi: <span class="k">'+kunciText(q)+'</span></div></div>';
+    return h;
+  }
+  const a=ans[q.no];
+  if(q.tipe==='KAT'){
+    h+='<table class="kat"><tr><th>Pernyataan</th><th>Benar</th><th>Salah</th></tr>';
+    q.opsi.forEach((o,i)=>{
+      let rc='';
+      if(done)rc=(a&&a[i]===q.kunci[i])?' class="right"':' class="wrong"';
+      h+='<tr'+rc+'><td>'+String.fromCharCode(65+i)+'. '+o+'</td>'
+        +'<td class="c"><input type="radio" name="q'+q.no+'_'+i+'" data-q="'+q.no+'" data-i="'+i+'" value="1"'+(a&&a[i]===true?' checked':'')+(done?' disabled':'')+'></td>'
+        +'<td class="c"><input type="radio" name="q'+q.no+'_'+i+'" data-q="'+q.no+'" data-i="'+i+'" value="0"'+(a&&a[i]===false?' checked':'')+(done?' disabled':'')+'></td></tr>';
+    });
+    h+='</table>';
+  }else{
+    q.opsi.forEach((o,i)=>{
+      let oc='opt';
+      if(done){
+        const isKey=q.tipe==='PG'?i===q.kunci:q.kunci.includes(i);
+        const picked=q.tipe==='PG'?a===i:(a||[]).includes(i);
+        if(isKey)oc+=' right';else if(picked)oc+=' wrong';
+      }
+      const type=q.tipe==='PG'?'radio':'checkbox';
+      const checked=q.tipe==='PG'?a===i:(a||[]).includes(i);
+      h+='<label class="'+oc+'"><input type="'+type+'" name="q'+q.no+'" data-q="'+q.no+'" data-i="'+i+'"'+(checked?' checked':'')+(done?' disabled':'')+'><span>'+(q.tipe==='PG'?L[i]+'. ':(i+1)+'. ')+o+'</span></label>';
+    });
+  }
+  if(q.tipe==='MCMA'&&!done)h+='<p class="komp">Pilih semua jawaban yang benar.</p>';
+  if(done){
+    h+='<div class="res">'+(hasil[q.no]?'<b style="color:var(--ok)">Benar.</b>':'<b style="color:var(--no)">Belum tepat.</b>')+' Kunci: <span class="k">'+kunciText(q)+'</span></div>';
+    if(q.bahas)h+='<div class="bahas"><b>Pembahasan langkah demi langkah</b>'+q.bahas+'</div>';
+  }else{
+    h+='<div style="margin-top:8px"><button class="ghost" data-cek="'+q.no+'">Periksa</button></div>';
+  }
+  return h+'</div>';
+}
+
+function terfilter(){return Q.filter(q=>(state.tipe==='Semua'||q.src===state.tipe)&&(state.sub==='Semua'||(state.sub==='Baru'?baruIds.has(q.no):state.sub==='Salah'?hasil[q.no]===false:elemenOf(q)===state.sub)));}
+function render(){
+  const list=terfilter();
+  document.getElementById('list').innerHTML=list.length?list.map(cardHTML).join(''):'<p class="sub">Tidak ada soal untuk filter ini.</p>';
+  const tipes=[];
+  document.getElementById('fTipe').innerHTML=tipes.map(t=>'<button class="chip'+(state.tipe===t[0]?' on':'')+'" data-tipe="'+t[0]+'">'+t[1]+'</button>').join('');
+  const subs=['Semua','Bilangan','Aljabar','Geometri dan Pengukuran','Data dan Peluang'];
+  if(baruIds.size)subs.splice(1,0,'Baru');
+  const nSalah=Q.filter(q=>hasil[q.no]===false).length;
+  if(nSalah)subs.splice(subs.indexOf('Bilangan'),0,'Salah');
+  const cnt=x=>x==='Semua'?Q.length:x==='Baru'?baruIds.size:x==='Salah'?nSalah:Q.filter(q=>elemenOf(q)===x).length;
+  document.getElementById('fSub').innerHTML=subs.map(x=>'<button class="chip'+(state.sub===x?' on':'')+'" data-sub="'+x+'">'+x+' ('+cnt(x)+')</button>').join('');
+  renderInfo();
+  updateSkor();
+}
+function updateSkor(){
+  const dn=Q.filter(q=>q.ok&&(q.no in hasil));
+  const bn=dn.filter(q=>hasil[q.no]).length;
+  const el=document.getElementById('skor');
+  const blm=Q.filter(q=>!(q.no in hasil)).length;
+  el.textContent=dn.length?('Skor: '+bn+' benar dari '+dn.length+' soal diperiksa'+(blm?' ('+blm+' belum diperiksa)':'')):'Belum ada jawaban diperiksa';
+  const bh=document.getElementById('btnHasil');if(bh)bh.hidden=!dn.length;
+}
+function cek(no){
+  const q=Q.find(x=>x.no===no);
+  if(!q||!q.ok)return false;
+  if(!answered(q))return false;
+  hasil[no]=isRight(q);
+  return true;
+}
+
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(!t.dataset||!t.dataset.q)return;
+  const no=+t.dataset.q,i=+t.dataset.i;
+  const q=Q.find(x=>x.no===no);
+  if(q.tipe==='PG')ans[no]=i;
+  else if(q.tipe==='MCMA'){
+    const s=new Set(ans[no]||[]);
+    t.checked?s.add(i):s.delete(i);
+    ans[no]=[...s];
+  }else{
+    const a=ans[no]||[];
+    a[i]=t.value==='1';
+    ans[no]=a;
+  }
+});
+document.addEventListener('click',e=>{
+  const t=e.target;
+  if(t.dataset&&t.dataset.act){
+    if(t.dataset.act==='cek')cekPembaruan();
+    if(t.dataset.act==='dilihat')tandaiDilihat();
+    if(t.dataset.act==='lihatbaru'){state.sub='Baru';render();window.scrollTo(0,0);}
+  }
+  if(t.dataset.cek){
+    const no=+t.dataset.cek;
+    if(!cek(no)){alert('Isi jawaban dulu sebelum diperiksa.');return;}
+    render();
+    const el=document.getElementById('q'+no);if(el)el.scrollIntoView({block:'center'});
+    cekSelesai();
+  }
+  if(t.dataset.tipe){state.tipe=t.dataset.tipe;render();}
+  if(t.dataset.sub){state.sub=t.dataset.sub;render();}
+});
+document.getElementById('cekAll').onclick=()=>{
+  let n=0;Q.forEach(q=>{if(q.ok&&answered(q)){cek(q.no);n++;}});
+  if(!n)alert('Belum ada soal yang dijawab.');
+  render();
+  if(n)cekSelesai();
+};
+document.getElementById('reset').onclick=()=>{
+  for(const k in ans)delete ans[k];
+  for(const k in hasil)delete hasil[k];
+  if(state.sub==='Salah')state.sub='Semua';
+  render();window.scrollTo(0,0);
+};
+/* ===== Hasil latihan ===== */
+const ELEMEN_URUT=['Bilangan','Aljabar','Geometri dan Pengukuran','Data dan Peluang'];
+function hitungHasil(){
+  const total=Q.length,dijawab=Q.filter(q=>q.no in hasil),benar=dijawab.filter(q=>hasil[q.no]).length;
+  const per=ELEMEN_URUT.map(e=>{const l=Q.filter(q=>elemenOf(q)===e&&(q.no in hasil));return{nama:e,total:l.length,benar:l.filter(q=>hasil[q.no]===true).length};}).filter(x=>x.total);
+  const salah=Q.filter(q=>hasil[q.no]===false).map(q=>q.no);
+  const belum=Q.filter(q=>!(q.no in hasil)).map(q=>q.no);
+  return{total,dijawab:dijawab.length,benar,nilai:dijawab.length?Math.round(benar/dijawab.length*100):0,per,salah,belum};
+}
+function tampilHasil(){
+  const r=hitungHasil();
+  const lengkap=r.dijawab===r.total;
+  const pesan=!lengkap?'Ini hasil sementara. Selesaikan semua soal untuk melihat hasil akhir.':!r.salah.length?'Sempurna! Semua soal dijawab dengan benar.':r.nilai>=80?'Bagus sekali! Pertahankan, dan coba soal yang salah sekali lagi.':r.nilai>=60?'Cukup baik. Baca pembahasan soal yang salah, lalu coba lagi.':'Jangan menyerah. Baca pembahasan langkah demi langkah, lalu ulangi latihannya.';
+  let h='<div class="nilai"><div class="angka">'+r.nilai+'</div><div><b>'+r.benar+' dari '+(lengkap?r.total:r.dijawab)+' soal benar</b><br><span class="mu">'+(lengkap?'Semua soal sudah dijawab':'Baru '+r.dijawab+' dari '+r.total+' soal yang diperiksa')+'</span></div></div>';
+  h+='<p class="hpesan">'+pesan+'</p>';
+  h+='<div class="hjud">Hasil per elemen</div>'+r.per.map(x=>{const p=Math.round(x.benar/x.total*100);return '<div class="hrow"><div class="hn"><span>'+x.nama+'</span><span>'+x.benar+'/'+x.total+' ('+p+'%)</span></div><div class="hb"><i style="width:'+p+'%"></i></div></div>';}).join('');
+  if(r.salah.length)h+='<div class="hjud">Soal yang masih salah ('+r.salah.length+')</div><div class="hchips">'+r.salah.map(n=>'<button class="chip" data-goto="'+n+'">Soal '+(n-100)+'</button>').join('')+'</div><div class="act" style="justify-content:flex-start;margin-top:8px"><button class="ghost" data-act="lihatsalah">Pelajari hanya soal yang salah</button></div>';
+  if(r.belum.length)h+='<div class="hjud">Belum diperiksa ('+r.belum.length+')</div><div class="hchips">'+r.belum.map(n=>'<button class="chip" data-goto="'+n+'">Soal '+(n-100)+'</button>').join('')+'</div>';
+  document.getElementById('hslIsi').innerHTML=h;
+  document.getElementById('hsl').hidden=false;
+}
+function tutupHasil(){document.getElementById('hsl').hidden=true;}
+function cekSelesai(){if(Q.length&&Q.every(q=>q.no in hasil))tampilHasil();}
+function lompatKe(no){
+  tutupHasil();state.sub='Semua';render();
+  const el=document.getElementById('q'+no);if(el)el.scrollIntoView({block:'center'});
+}
+document.getElementById('btnHasil').onclick=tampilHasil;
+document.getElementById('hslTutup').onclick=tutupHasil;
+document.getElementById('hslUlang').onclick=()=>{tutupHasil();document.getElementById('reset').click();};
+document.getElementById('hsl').addEventListener('click',e=>{
+  if(e.target.id==='hsl')tutupHasil();
+  const g=e.target.dataset&&e.target.dataset.goto;if(g)lompatKe(+g);
+  if(e.target.dataset&&e.target.dataset.act==='lihatsalah'){tutupHasil();state.sub='Salah';render();window.scrollTo(0,0);}
+});
+
+/* ===== Unduh PDF (lewat jendela cetak browser: Simpan sebagai PDF) ===== */
+function kunciCetak(q){
+  if(q.tipe==='PG')return L[q.kunci]+'. '+q.opsi[q.kunci];
+  if(q.tipe==='MCMA')return 'Pernyataan '+q.kunci.map(i=>i+1).join(', ');
+  return q.kunci.map((b,i)=>L[i]+': '+(b?'Benar':'Salah')).join(' &nbsp;|&nbsp; ');
+}
+function soalCetak(q,isi){
+  const petunjuk={PG:'Pilih satu jawaban yang benar.',MCMA:'Pilih semua jawaban yang benar (jawaban benar lebih dari satu).',KAT:'Tentukan Benar atau Salah untuk setiap pernyataan.'}[q.tipe];
+  let h='<div class="ps"><div class="ph"><b>Soal '+(q.no-100)+'</b><span class="pm">'+elemenOf(q)+' &middot; '+TIPE[q.tipe]+'</span></div><div class="pt">'+q.teks+'</div><p class="pp">'+petunjuk+'</p>';
+  if(q.tipe==='KAT'){
+    h+='<table class="pk2"><tr><th>Pernyataan</th><th style="width:60px">Benar</th><th style="width:60px">Salah</th></tr>'+q.opsi.map((o,i)=>'<tr><td>'+L[i]+'. '+o+'</td><td class="c">&#9633;</td><td class="c">&#9633;</td></tr>').join('')+'</table>';
+  }else{
+    h+=q.opsi.map((o,i)=>'<div class="po"><span class="pb">'+(q.tipe==='PG'?L[i]+'.':'&#9633; '+(i+1)+'.')+'</span><span>'+o+'</span></div>').join('');
+  }
+  if(isi==='bahas'){
+    h+='<div class="pbh"><p><b>Kunci:</b> '+kunciCetak(q)+'</p><p><b>Pembahasan:</b></p><ol>'+(q.langkah||[]).map(t=>'<li>'+t+'</li>').join('')+'</ol><p><b>Jawaban:</b> '+(q.jawaban||'')+'</p></div>';
+  }
+  return h+'</div>';
+}
+function bangunCetak(list,isi){
+  const judul={soal:'Soal',kunci:'Soal dan Kunci Jawaban',bahas:'Soal, Kunci Jawaban, dan Pembahasan'}[isi];
+  const tgl=new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+  let h='<div class="pjud"><h1>Latihan Soal TKA Matematika SMP/MTs</h1><h2>'+judul+'</h2><div class="pmeta">'+list.length+' soal &middot; Versi '+(DATA?DATA.versi:'-')+' &middot; Dicetak '+tgl+'</div>';
+  if(isi==='soal')h+='<div class="pnama"><span>Nama: ................................................</span><span>Kelas: ............</span><span>Tanggal: ..................</span></div>';
+  h+='</div>'+list.map(q=>soalCetak(q,isi)).join('');
+  if(isi==='kunci'){
+    h+='<div class="ps pkunci"><div class="ph"><b>Kunci Jawaban</b></div><table class="pk2"><tr><th style="width:70px">Soal</th><th>Kunci</th></tr>'+list.map(q=>'<tr><td class="c">'+(q.no-100)+'</td><td>'+kunciCetak(q)+'</td></tr>').join('')+'</table></div>';
+  }
+  return h;
+}
+function daftarCakupan(c){return c==='baru'?Q.filter(q=>baruIds.has(q.no)):c==='filter'?terfilter():Q;}
+function bukaDlg(){
+  document.getElementById('cSemua').textContent='Semua soal ('+Q.length+')';
+  document.getElementById('cFilter').textContent='Sesuai filter yang sedang dipilih ('+terfilter().length+')';
+  document.getElementById('cBaru').textContent='Hanya soal baru ('+baruIds.size+')';
+  document.getElementById('rBaru').style.display=baruIds.size?'':'none';
+  document.getElementById('dlg').hidden=false;
+}
+function tutupDlg(){document.getElementById('dlg').hidden=true;}
+function buatPdf(){
+  const isi=document.querySelector('input[name=isi]:checked').value;
+  let c=document.querySelector('input[name=cakupan]:checked').value;
+  if(c==='baru'&&!baruIds.size)c='semua';
+  const list=daftarCakupan(c);
+  if(!list.length){alert('Tidak ada soal pada pilihan ini.');return;}
+  document.getElementById('cetak').innerHTML=bangunCetak(list,isi);
+  tutupDlg();
+  const lama=document.title;
+  document.title='Soal-TKA-SMP-'+{soal:'Soal',kunci:'Soal-Kunci',bahas:'Soal-Kunci-Pembahasan'}[isi];
+  const pulih=()=>{document.title=lama;window.removeEventListener('afterprint',pulih);};
+  window.addEventListener('afterprint',pulih);
+  setTimeout(()=>window.print(),80);
+}
+document.getElementById('btnPdf').onclick=bukaDlg;
+document.getElementById('batalPdf').onclick=tutupDlg;
+document.getElementById('buatPdf').onclick=buatPdf;
+document.getElementById('dlg').addEventListener('click',e=>{if(e.target.id==='dlg')tutupDlg();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){tutupDlg();tutupHasil();}});
+
+seen=bacaSeen();
+muatData(d=>{DATA=d;bangun();hitungBaru();render();},()=>{
+  document.getElementById('list').innerHTML='<div class="info"><b>File soal_smp.js tidak ditemukan.</b> Letakkan soal_smp.js di folder yang sama dengan smpdiknas.html, lalu muat ulang halaman.</div>';
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,1742 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102b50">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Math315">
+<title>Latihan SKD CPNS 2026 (Kisi-kisi Baru)</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script src="pwa-register.js" defer></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
+<style>
+:root{
+  --bg:#f6f7fb; --card:#ffffff; --ink:#1b1f2a; --muted:#5b6475; --line:#e3e6ef; --accent:#4f46e5;
+  --ok:#157a3d; --okbg:#e6f6ec; --okline:#9fd8b3; --no:#b3261e; --nobg:#fdecea;
+  --shadow:0 1px 2px rgba(20,24,40,.06),0 4px 14px rgba(20,24,40,.05);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1220; --card:#181c2e; --ink:#eef0f7; --muted:#9aa3b8; --line:#2a3050; --accent:#8b86ff;
+    --ok:#6fd496; --okbg:#12301f; --okline:#2c6b45; --no:#ff8a80; --nobg:#3a1a1a;
+    --shadow:0 1px 2px rgba(0,0,0,.4);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1220; --card:#181c2e; --ink:#eef0f7; --muted:#9aa3b8; --line:#2a3050; --accent:#8b86ff;
+  --ok:#6fd496; --okbg:#12301f; --okline:#2c6b45; --no:#ff8a80; --nobg:#3a1a1a;
+  --shadow:0 1px 2px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:var(--bg);border-bottom:1px solid var(--line);padding:12px 16px}
+@media (min-width:900px) and (min-height:700px){header{position:sticky;top:0;z-index:10}}
+.wrap{max-width:900px;margin:0 auto}
+h1{font-size:1.25rem;margin:0}
+.sub{color:var(--muted);font-size:.85rem}
+.tools{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+input[type=search]{flex:1 1 200px;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
+button{font:inherit;color:inherit}
+.btn{padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer;font-size:.9rem}
+.opsi-tampil{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:.88rem;color:var(--muted)}
+.opsi-tampil label{display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+.tabs{display:flex;gap:6px;margin-top:10px;overflow-x:auto;padding-bottom:2px}
+.tab{flex:0 0 auto;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:.9rem;cursor:pointer;white-space:nowrap}
+.tab[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.tab small{opacity:.75;margin-left:4px}
+main{padding:16px}
+.bagian{margin:26px 0 8px;font-size:1.15rem;padding-left:10px;border-left:5px solid var(--accent)}
+.soal{background:var(--card);border-radius:14px;box-shadow:var(--shadow);padding:14px;margin:12px 0;border-left:5px solid hsl(var(--h) 65% 50%)}
+.kepala{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.no{font-weight:800;color:#fff;background:hsl(var(--h) 65% 42%);border-radius:8px;padding:2px 10px;font-size:.9rem}
+.tag{font-size:.72rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 9px}
+.teks{margin:4px 0 8px;overflow-wrap:anywhere}
+ol.pilihan{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+ol.pilihan li{display:flex;gap:10px;align-items:flex-start;padding:7px 10px;border:1px solid var(--line);border-radius:10px}
+.huruf{flex:0 0 auto;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.8rem;border:1px solid var(--line)}
+.isi{min-width:0;flex:1;overflow-x:auto;overflow-wrap:anywhere}
+.kunci-aktif li.benar{background:var(--okbg);border-color:var(--okline)}
+.kunci-aktif li.benar .huruf{background:var(--ok);border-color:var(--ok);color:#fff}
+.lencana{flex:0 0 auto;font-size:.75rem;font-weight:700;border-radius:6px;padding:1px 8px;align-self:center;display:none}
+.kunci-aktif .lencana.b{display:inline-block;background:var(--okbg);color:var(--ok)}
+.kunci-aktif .lencana.s{display:inline-block;background:var(--nobg);color:var(--no)}
+.ringkas{display:none;margin-top:8px;font-weight:700;color:var(--ok)}
+.kunci-aktif .ringkas{display:block}
+details.pemb{display:none;margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}
+.kunci-aktif details.pemb{display:block}
+details.pemb summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:.9rem}
+.pemb-isi{margin-top:6px;color:var(--muted);font-size:.93rem;overflow-wrap:anywhere}
+.kosong{text-align:center;color:var(--muted);padding:40px 0}
+[hidden]{display:none!important}
+footer{max-width:900px;margin:10px auto 40px;padding:0 16px;color:var(--muted);font-size:.8rem}
+@media print{header .tools,.tabs,.opsi-tampil{display:none} header{position:static;border:0} body{background:#fff} .soal{box-shadow:none;break-inside:avoid;border:1px solid #ccc}}
+/* ===== Premium ===== */
+.prem-card{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px 16px;margin:0 0 8px;box-shadow:var(--shadow)}
+.prem-card.is-premium{border-color:#10b981;background:color-mix(in srgb,#10b981 8%,var(--card))}
+.prem-card.not-premium{border-color:#f59e0b;background:color-mix(in srgb,#f59e0b 6%,var(--card))}
+.prem-info{display:flex;align-items:center;gap:12px;font-size:.9rem;min-width:0}
+.prem-info-text{min-width:0;line-height:1.4}
+.prem-badge{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;font-weight:700;text-transform:uppercase;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.prem-badge.prem{background:#10b981;color:#fff}.prem-badge.free{background:#f59e0b;color:#1e293b}.prem-badge.load{background:var(--line);color:var(--muted)}
+.prem-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.prem-btn{font:inherit;font-size:.85rem;font-weight:600;padding:7px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.prem-btn-primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.prem-btn-gold{background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;border-color:#d97706}
+.prem-btn-secondary{background:var(--bg);color:var(--ink)}
+.prem-btn-danger{background:transparent;color:#ef4444;border-color:rgba(239,68,68,.4)}
+.lock-tag{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;background:#f59e0b;color:#111;padding:2px 7px;border-radius:4px;font-weight:700;margin-left:4px}
+.prem-modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);backdrop-filter:blur(4px);z-index:9999;display:none;align-items:center;justify-content:center;padding:16px}
+.prem-modal{background:var(--card);color:var(--ink);border:2px solid var(--accent);border-radius:14px;max-width:480px;width:100%;padding:24px;box-shadow:0 10px 30px rgba(0,0,0,.35);position:relative}
+.prem-modal h3{margin:0 0 12px;font-size:1.2rem}
+.prem-modal p{color:var(--muted);font-size:.92rem;margin:0 0 14px}
+.prem-modal-perks{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:8px;font-size:.9rem}
+.prem-modal-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px}
+.prem-modal-close{position:absolute;top:10px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:var(--muted)}
+
+/* Kunci jawaban dan pembahasan terkunci (soal nomor 6 dst bagi non-premium) */
+.kuncibar{display:none;margin-top:8px;padding:10px 12px;border:1.5px dashed #f59e0b;border-radius:10px;background:color-mix(in srgb,#f59e0b 8%,var(--card));align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;font-size:.9rem}
+.soal.terkunci.kunci-aktif .kuncibar{display:flex}
+.kuncibar span{color:var(--muted)}
+.soal.terkunci .ringkas,.soal.terkunci details.pemb,.soal.terkunci .lencana{display:none!important}
+.soal.terkunci li.benar{background:transparent!important;border-color:var(--line)!important}
+.soal.terkunci li.benar .huruf{background:transparent!important;border-color:var(--line)!important;color:inherit!important}
+@media print{.prem-card,.kuncibar{display:none!important}}
+#checkoutView,#checkoutView *{ box-sizing: border-box; }#checkoutView{
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+  padding: 20px;
+}#checkoutView .card{
+  background: #ffffff;
+  padding: 30px 25px;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+  transition: transform 0.3s ease;
+}#checkoutView .card:hover{ transform: translateY(-5px); }#checkoutView h2{ margin: 0 0 20px 0; color: #333; text-align: center; font-weight: 600; font-size: 24px; }#checkoutView label{ display: block; margin-top: 12px; margin-bottom: 4px; color: #555; font-weight: 500; font-size: 14px; }#checkoutView input,#checkoutView select,#checkoutView button{
+  width: 100%;
+  padding: 12px 14px;
+  margin-top: 4px;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 10px;
+  font-size: 15px;
+  transition: all 0.2s ease;
+  background: #fafafa;
+}#checkoutView input:focus,#checkoutView select:focus{
+  outline: none;
+  border-color: #667eea;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}#checkoutView input[readonly]{ background: #f0f0f0; color: #666; cursor: default; }#checkoutView button{
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  margin-top: 24px;
+  padding: 14px;
+  font-size: 16px;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+}#checkoutView button:hover{ transform: scale(1.02); box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4); }#checkoutView button:disabled{ background: #cccccc; cursor: not-allowed; transform: none; box-shadow: none; }#checkoutView #price{
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  padding: 14px;
+  border-radius: 10px;
+  margin-top: 12px;
+  font-weight: bold;
+  font-size: 20px;
+  color: #333;
+  text-align: center;
+  border: 1px solid #d4d4d4;
+}#checkoutView .status{
+  margin-top: 20px;
+  padding: 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.5;
+  animation: fadeIn 0.3s ease;
+}#checkoutView .status strong{ font-weight: 700; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }#checkoutView .success{ background: #d4edda; color: #155724; border-left: 4px solid #28a745; }#checkoutView .error{ background: #f8d7da; color: #721c24; border-left: 4px solid #dc3545; }#checkoutView .info{ background: #d1ecf1; color: #0c5460; border-left: 4px solid #17a2b8; }#checkoutView .warning{ background: #fff3cd; color: #856404; border-left: 4px solid #ffc107; }#checkoutView .loading{
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid #f3f3f3;
+  border-top: 2px solid #667eea;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-right: 8px;
+}
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }#checkoutView small{ display: block; margin-top: 4px; color: #888; font-size: 12px; }#checkoutView .google-btn{
+  display: inline-block;
+  background: #4285f4;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background 0.3s ease;
+}#checkoutView .google-btn:hover{ background: #357ae8; }#checkoutView .google-btn:disabled{ background: #aaa; cursor: not-allowed; }
+
+#checkoutView{display:none;position:fixed;inset:0;z-index:10000;overflow-y:auto;-webkit-overflow-scrolling:touch;align-items:flex-start;justify-content:center}
+#checkoutView .card{margin:auto}
+@media print{#checkoutView{display:none!important}}
+
+.infobox{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0;font-size:.9rem}
+.infobox.baru{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--card))}
+.infobox .actrow{margin:8px 0 2px;display:flex;flex-wrap:wrap;gap:6px}
+.infobox .meta{color:var(--muted);font-size:.78rem;margin-top:4px}
+.tag.nb{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.soal.baru{outline:2px solid var(--accent)}
+@media print{.infobox{display:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <a href="index.html" style="color:var(--accent);text-decoration:none;font-weight:bold;font-size:0.85rem;">← Menu Utama</a>
+      <a href="login.html?redirect=cpnsbaru.html" style="color:var(--accent);text-decoration:none;font-weight:bold;font-size:0.85rem;" id="navAuthLink">👤 Akun & Login</a>
+    </div>
+    <h1>Latihan SKD CPNS 2026 (mengacu KepmenPANRB No. 674 Tahun 2026)</h1>
+    <div class="sub" id="subjudul">Memuat soal...</div>
+    <div class="tools">
+      <input type="search" id="q" placeholder="Cari soal, mis. integritas, silogisme, gratifikasi" aria-label="Cari soal">
+      <button class="btn" id="tema" type="button" aria-label="Ganti tema terang atau gelap">Tema</button>
+      <button class="btn" id="cetak" type="button">Cetak</button>
+    </div>
+    <div class="opsi-tampil">
+      <label><input type="checkbox" id="cKunci" checked> Tampilkan kunci</label>
+      <label><input type="checkbox" id="cPemb"> Buka semua pembahasan</label>
+    </div>
+    <div class="tabs" id="tabs" role="group" aria-label="Filter kategori"><button class="tab" type="button" data-f="Semua" aria-pressed="true">Semua<small>0</small></button><button class="tab" type="button" data-f="TWK" aria-pressed="false">TWK<small>0</small></button><button class="tab" type="button" data-f="TIU" aria-pressed="false">TIU<small>0</small></button><button class="tab" type="button" data-f="TKP" aria-pressed="false">TKP<small>0</small></button></div>
+  </div>
+</header>
+<main><div class="wrap">
+<div id="premiumStatusBar" class="prem-card not-premium"><div class="prem-info"><span id="premBadge" class="prem-badge load">Memeriksa</span><div class="prem-info-text" id="premText">Memeriksa status akun dan langganan Anda...</div></div><div class="prem-actions" id="premActions"></div></div>
+<div id="infoSoal"></div>
+<div id="isi">
+<p class="kosong" id="kosong" hidden>Tidak ada soal yang cocok.</p>
+</div></div></main>
+<footer>Mengacu kisi-kisi SKD CPNS 2026 (TWK 30 soal, TIU 35 soal, TKP 45 soal pada ujian asli). Penilaian: TWK dan TIU benar = 5; TKP tiap pilihan bernilai 1 sampai 5. Soal latihan buatan sendiri, bukan soal resmi BKN. Matikan "Tampilkan kunci" untuk mencetak lembar soal tanpa jawaban.</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/contrib/auto-render.min.js"></script>
+
+<div id="checkoutView">
+<div class="card">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+    <a href="#" id="backLink" style="font-size: 13px; color: #4f46e5; text-decoration: none; font-weight: 600;">← Kembali ke Soal</a>
+  </div>
+  <div id="creditBadge" class="info" style="margin-top:4px;"></div>
+  <h2>🚀 Checkout Pembayaran</h2>
+
+  <form id="form" style="display: none;">
+    <label>👤 Nama</label>
+    <input id="name" readonly placeholder="Nama Anda">
+    <label>📧 Email</label>
+    <input id="email" readonly placeholder="Email Anda">
+    <label>📦 Pilih Produk</label>
+    <select id="product"><option value="">Memuat produk...</option></select>
+    <div id="price">Rp -</div>
+    <label>📱 Nomor WhatsApp</label>
+    <input id="phone" type="tel" placeholder="081234567890" required>
+    <small>Contoh: 081234567890</small>
+
+    <label class="mt-3">💳 Metode Pembayaran</label>
+    <div style="margin-top: 6px; border: 2px solid #667eea; border-radius: 10px; padding: 10px 8px; text-align: center; background: #f0f4ff;">
+      <input type="radio" name="payment_channel" value="qris" checked hidden>
+      <strong style="color: #4338ca;">⚡ QRIS DANA</strong>
+      <div style="font-size: 11px; color: #64748b;">Semua Bank & e-Wallet</div>
+    </div>
+
+    <!-- OPSI PENGIRIMAN FISIK (RAJAONGKIR) -->
+    <div id="shippingToggleSection" style="margin-top: 14px; background: #f8fafc; padding: 12px; border-radius: 10px; border: 1px solid #e2e8f0;">
+      <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; margin: 0; font-weight: 600; color: #1e293b; font-size: 14px;">
+        <input type="checkbox" id="needShipping" style="width: 18px; height: 18px; accent-color: #667eea; cursor: pointer;">
+        🚚 Butuh Pengiriman Fisik? (Poster/Barang)
+      </label>
+    </div>
+
+    <div id="shippingSection" style="display: none; margin-top: 10px; padding: 14px; background: #f1f5f9; border-radius: 12px; border: 1.5px solid #cbd5e1;">
+      <div style="font-weight: 700; color: #1e293b; font-size: 14px; margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">
+        📍 Hitung Ongkos Kirim (RajaOngkir)
+      </div>
+
+      <label for="shippingProvince">Provinsi Tujuan</label>
+      <select id="shippingProvince">
+        <option value="">-- Pilih Provinsi --</option>
+      </select>
+
+      <label for="shippingCity">Kota / Kabupaten Tujuan</label>
+      <select id="shippingCity" disabled>
+        <option value="">-- Pilih Kota --</option>
+      </select>
+
+      <label for="shippingCourier">Pilihan Kurir</label>
+      <select id="shippingCourier">
+        <option value="jne">JNE (Reguler / OKE / YES)</option>
+        <option value="pos">POS Indonesia</option>
+        <option value="tiki">TIKI</option>
+      </select>
+
+      <label for="shippingService">Layanan & Ongkir</label>
+      <select id="shippingService" disabled>
+        <option value="">-- Pilih Layanan Kurir --</option>
+      </select>
+
+      <div id="shippingCostSummary" style="margin-top: 10px; font-size: 13px; color: #334155; display: none; background: white; padding: 8px 12px; border-radius: 8px; border: 1px solid #cbd5e1;">
+        <div style="display: flex; justify-content: space-between;">
+          <span>Harga Barang:</span>
+          <strong id="summaryProductPrice">Rp 0</strong>
+        </div>
+        <div style="display: flex; justify-content: space-between; margin-top: 4px;">
+          <span>Ongkos Kirim:</span>
+          <strong id="summaryShippingCost" style="color: #0284c7;">+ Rp 0</strong>
+        </div>
+        <div style="display: flex; justify-content: space-between; margin-top: 6px; padding-top: 6px; border-top: 1px dashed #cbd5e1; font-size: 14px;">
+          <strong>Total Bayar:</strong>
+          <strong id="summaryTotalPrice" style="color: #4338ca;">Rp 0</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOX TAMPILAN QRIS DANA DINAMIS -->
+    <div id="qrisContainer" style="display: none; margin-top: 18px; padding: 16px; background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 12px; text-align: center;">
+      <div style="font-weight: bold; color: #1e293b; font-size: 15px;">⚡ QRIS DANA Math315</div>
+      <small style="color: #64748b; display: block; margin-bottom: 10px;">Scan langsung atau simpan QR ke galeri jika membuka dari HP.</small>
+      
+      <div style="background: white; padding: 12px; border-radius: 10px; display: inline-block; box-shadow: 0 4px 10px rgba(0,0,0,0.08);">
+        <div id="qrisQrDisplay"></div>
+      </div>
+
+      <div style="margin-top: 10px; font-weight: bold; font-size: 18px; color: #0284c7;" id="qrisAmountDisplay">Rp 0</div>
+      <div style="font-size: 12px; color: #64748b; font-family: monospace; margin-top: 2px;" id="qrisInvoiceDisplay">INV-QRIS-XXXXX</div>
+
+      <!-- PANDUAN SINGKAT BAYAR DARI HP -->
+      <div style="margin-top: 14px; padding: 10px; background: #eff6ff; border-radius: 8px; text-align: left; font-size: 12px; color: #1e40af; border-left: 3px solid #3b82f6;">
+        <strong>📱 Cara Bayar dari HP (Solusi Galeri):</strong>
+        <ol style="margin: 4px 0 0 16px; padding: 0; line-height: 1.5;">
+          <li>Klik tombol <b>"📥 Simpan QRIS ke Galeri"</b> di bawah.</li>
+          <li>Buka aplikasi <b>DANA / GoPay / BCA / m-Banking</b> Anda.</li>
+          <li>Pilih menu <b>Scan QRIS</b>, lalu klik ikon <b>Galeri / Foto</b> dan pilih gambar QR tadi.</li>
+          <li>Selesaikan pembayaran, lalu klik <b>Konfirmasi WhatsApp</b>.</li>
+        </ol>
+      </div>
+
+      <!-- ACTION BUTTONS SOLUSI A -->
+      <div style="margin-top: 14px; display: flex; flex-direction: column; gap: 8px;">
+        <!-- Tombol Simpan QRIS ke Galeri -->
+        <button type="button" id="downloadQrisBtn" style="background: #2563eb; color: white; border: none; padding: 12px; border-radius: 8px; font-weight: bold; font-size: 14px; cursor: pointer; margin-top: 0;">
+          📥 Simpan QRIS ke Galeri (HP)
+        </button>
+
+        <!-- Shortcut Buka Aplikasi E-Wallet -->
+        <div style="display: grid; grid-cols: 2; grid-template-columns: 1fr 1fr; gap: 6px;">
+          <a href="dana://" id="openDanaAppBtn" style="background: #118eea; color: white; text-decoration: none; padding: 9px; border-radius: 8px; font-size: 12px; font-weight: bold; text-align: center; display: block;">
+            ⚡ Buka DANA
+          </a>
+          <a href="gojek://" id="openGojekAppBtn" style="background: #00880f; color: white; text-decoration: none; padding: 9px; border-radius: 8px; font-size: 12px; font-weight: bold; text-align: center; display: block;">
+            🟢 Buka Gojek/GoPay
+          </a>
+        </div>
+
+        <!-- Konfirmasi WhatsApp -->
+        <button type="button" id="confirmWaBtn" style="background: #16a34a; color: white; border: none; margin-top: 4px; padding: 10px; border-radius: 8px; font-size: 13px; font-weight: bold; cursor: pointer;">
+          📱 Konfirmasi ke WhatsApp Admin
+        </button>
+        <small style="color:#64748b;text-align:center;margin-top:2px;">Setelah membayar, klik tombol di atas lalu lampirkan screenshot bukti bayar di chat WhatsApp.</small>
+      </div>
+    </div>
+
+  </form>
+
+  <div id="status" class="status info"><span class="loading"></span>Memeriksa login...</div>
+
+  <div id="loginSection" style="display: none; text-align: center; margin-top: 20px;">
+    <p style="color: #333; margin-bottom: 12px;">🔐 Silakan masuk untuk melanjutkan transaksi</p>
+    <div style="display:flex;flex-direction:column;gap:8px;max-width:320px;margin:0 auto;">
+      <a href="login.html?redirect=cpnsbaru.html" class="prem-btn prem-btn-primary" style="display:block;text-align:center;text-decoration:none;padding:12px;font-weight:bold;">📱 Masuk via WhatsApp / Email</a>
+      <button id="loginBtn" class="google-btn" style="margin:0;">Login dengan Google</button>
+    </div>
+  </div>
+</div>
+</div>
+<div id="premModal" class="prem-modal-overlay">
+  <div class="prem-modal" role="dialog" aria-modal="true" aria-labelledby="premModalTitle">
+    <button type="button" class="prem-modal-close" id="premModalClose" aria-label="Tutup">&times;</button>
+    <h3 id="premModalTitle">🔒 Pembahasan Khusus Member Premium</h3>
+    <p>Kunci jawaban dan pembahasan untuk soal nomor 146 dan seterusnya hanya dapat dibuka oleh anggota <strong>TKA Premium</strong>. Nomor 141 sampai 145 gratis.</p>
+    <ul class="prem-modal-perks">
+      <li>✅ <strong>Kunci jawaban dan pembahasan</strong> soal nomor 146 dan seterusnya</li>
+      <li>✅ <strong>Akses penuh</strong> materi persiapan TKA 2026</li>
+      <li>✅ Hanya <strong>Rp 10.000 / bulan</strong> tanpa perpanjangan otomatis</li>
+    </ul>
+    <div id="premModalUserStatus" style="font-size:13.5px;margin-bottom:14px;color:var(--muted)"></div>
+    <div class="prem-modal-actions">
+      <button type="button" class="prem-btn prem-btn-secondary" id="premModalDismiss">Tutup</button>
+      <a href="login.html?redirect=cpnsbaru.html" class="prem-btn prem-btn-primary" id="premModalLogin" style="display:none;text-decoration:none;align-items:center;justify-content:center;">🔑 Masuk / Aktivasi</a>
+      <button type="button" class="prem-btn prem-btn-gold" id="premModalCheckout">⭐ Langganan Rp 10.000</button>
+    </div>
+  </div>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="auth.js"></script>
+<script>
+/* ===== Premium: soal nomor 1-5 gratis, nomor 6 dst terkunci ===== */
+var FREE_LIMIT = 145;
+var currentUser = null, isPremium = false, premiumUntil = null, authLoaded = false;
+function terkunci(nomor){ return nomor > FREE_LIMIT && !isPremium; }
+var TOTAL_SOAL = 30;
+
+var firebaseConfig = {
+  apiKey: "AIzaSyCu4GQa-EOaPhpQP_y_QcsJxs05adQU2-M",
+  authDomain: "math314-app.firebaseapp.com",
+  databaseURL: "https://math314-app-default-rtdb.firebaseio.com",
+  projectId: "math314-app",
+  storageBucket: "math314-app.firebasestorage.app",
+  messagingSenderId: "9019551034",
+  appId: "1:9019551034:web:de0c5e2b8b20c18ca0b403"
+};
+if (typeof firebase !== 'undefined' && !firebase.apps.length) firebase.initializeApp(firebaseConfig);
+var auth = typeof firebase !== 'undefined' ? firebase.auth() : null;
+var db = typeof firebase !== 'undefined' ? firebase.database() : null;
+
+function checkPremiumStatus(val){
+  if (!val) return false;
+  var until = Math.max(Number(val.premium_until) || 0, Number(val.premiumExpired) || 0);
+  var now = Date.now();
+  if (until > now) return true;
+  if (val.isPremium === true || val.is_premium === true || val.tka_premium === true) return !until || until > now;
+  return false;
+}
+function namaUser(){ return currentUser ? (currentUser.displayName || currentUser.email) : 'Member'; }
+function esc(t){ var d = document.createElement('div'); d.textContent = t == null ? '' : String(t); return d.innerHTML; }
+
+async function loginGoogle(){
+  if (!auth) {
+    alert('Firebase Auth belum siap. Silakan muat ulang aplikasi.');
+    return;
+  }
+
+  // Cek apakah berjalan di Capacitor Android / Native
+  var isNative = (typeof window.Capacitor !== 'undefined' && 
+                  typeof window.Capacitor.isNativePlatform === 'function' && 
+                  window.Capacitor.isNativePlatform()) ||
+                 (typeof window.androidBridge !== 'undefined');
+
+  if (isNative) {
+    try {
+      var GoogleAuth = (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.GoogleAuth) || 
+                       (window.Capacitor && typeof window.Capacitor.registerPlugin === 'function' && window.Capacitor.registerPlugin('GoogleAuth')) ||
+                       (window.Plugins && window.Plugins.GoogleAuth);
+
+      if (!GoogleAuth) {
+        throw new Error('Plugin GoogleAuth belum terdeteksi di native.');
+      }
+
+      try {
+        await GoogleAuth.initialize({
+          clientId: '9019551034-tt3010rv8bbltqtoe5jmj9uvj1m6chia.apps.googleusercontent.com',
+          scopes: ['profile', 'email'],
+          grantOfflineAccess: true
+        });
+      } catch (e) {
+        console.warn('GoogleAuth.initialize warn:', e);
+      }
+
+      var googleUser = await GoogleAuth.signIn();
+      var idToken = (googleUser && googleUser.authentication && googleUser.authentication.idToken) || 
+                    (googleUser && googleUser.idToken);
+
+      if (!idToken) {
+        throw new Error('Token autentikasi Google tidak ditemukan.');
+      }
+
+      var credential = firebase.auth.GoogleAuthProvider.credential(idToken);
+      await auth.signInWithCredential(credential);
+      return;
+    } catch (err) {
+      console.error('Login native Google gagal:', err);
+      var msg = err && err.message ? err.message : String(err);
+      if (msg.includes('cancel') || msg.includes('12501') || msg.includes('closed')) {
+        return; // Dibatalkan oleh user
+      }
+      alert('Login Google gagal: ' + msg);
+      return;
+    }
+  }
+
+  var provider = new firebase.auth.GoogleAuthProvider();
+  provider.setCustomParameters({prompt: 'select_account'});
+  try { await auth.signInWithPopup(provider); }
+  catch (err) {
+    if (err.code === 'auth/popup-blocked' || err.code === 'auth/operation-not-supported-in-this-environment') {
+      alert('Browser ini memblokir jendela login Google. Salin alamat halaman ini dan buka di Chrome, lalu coba masuk lagi.');
+    } else if (err.code !== 'auth/popup-closed-by-user') {
+      alert('Gagal masuk: ' + (err.message || 'Coba lagi'));
+    }
+  }
+}
+function goToCheckout(){
+  closePremiumModal();
+  var p = {productId: 'premium_1bulan', productName: 'Langganan TKA Premium (1 Bulan)', price: '10000'};
+  if (currentUser && currentUser.displayName) p.name = currentUser.displayName;
+  if (typeof window.bukaCheckout === 'function') window.bukaCheckout(p);
+  else alert('Halaman pembayaran belum siap. Muat ulang aplikasi.');
+}
+function openPremiumModal(){ var m = document.getElementById('premModal'); if (m) m.style.display = 'flex'; renderUserStatus(); }
+function closePremiumModal(){ var m = document.getElementById('premModal'); if (m) m.style.display = 'none'; }
+
+function renderUserStatus(){
+  var card = document.getElementById('premiumStatusBar');
+  var badge = document.getElementById('premBadge');
+  var text = document.getElementById('premText');
+  var actions = document.getElementById('premActions');
+  var modalLogin = document.getElementById('premModalLogin');
+  var modalStatus = document.getElementById('premModalUserStatus');
+  var navLink = document.getElementById('navAuthLink');
+  if (!card || !badge || !text || !actions) return;
+  var bind = function(id, fn){ var b = document.getElementById(id); if (b) b.addEventListener('click', fn); };
+  if (!authLoaded) {
+    badge.className = 'prem-badge load'; badge.textContent = 'Memeriksa';
+    text.textContent = 'Memeriksa status akun dan langganan Anda...'; actions.innerHTML = '';
+    return;
+  }
+  if (navLink) {
+    navLink.textContent = currentUser ? ('👤 ' + namaUser()) : '🔑 Masuk / Akun';
+  }
+  if (isPremium) {
+    card.className = 'prem-card is-premium'; badge.className = 'prem-badge prem'; badge.textContent = '👑 Premium Aktif';
+    var exp = premiumUntil ? ' (s/d ' + new Date(premiumUntil).toLocaleDateString('id-ID', {day: 'numeric', month: 'short', year: 'numeric'}) + ')' : '';
+    text.innerHTML = 'Halo, <strong>' + esc(namaUser()) + '</strong>' + exp + '. Seluruh kunci jawaban dan pembahasan terbuka!';
+    actions.innerHTML = '<button type="button" class="prem-btn prem-btn-danger" id="btnLogout">Keluar</button>';
+    bind('btnLogout', function(){ if (typeof MathAuth !== 'undefined') MathAuth.logout(); else if (auth) auth.signOut(); });
+    if (modalLogin) modalLogin.style.display = 'none';
+    if (modalStatus && currentUser) modalStatus.innerHTML = 'Akun Anda: <strong>' + esc(currentUser.email || namaUser()) + '</strong> (👑 Premium Aktif)';
+  } else if (currentUser) {
+    card.className = 'prem-card not-premium'; badge.className = 'prem-badge free'; badge.textContent = 'Akun Reguler';
+    text.innerHTML = 'Masuk sebagai <strong>' + esc(namaUser()) + '</strong>. Kunci dan pembahasan soal nomor ' + (FREE_LIMIT + 1) + ' dan seterusnya dikunci untuk member Premium.';
+    actions.innerHTML = '<button type="button" class="prem-btn prem-btn-gold" id="btnBuyPrem">⭐ Upgrade Premium (Rp 10.000)</button><a href="login.html?tab=tab-voucher&redirect=cpnsbaru.html" class="prem-btn" style="background:#5c6bc0;color:white;text-decoration:none;display:inline-flex;align-items:center;">🎫 Voucher</a><button type="button" class="prem-btn prem-btn-danger" id="btnLogout">Keluar</button>';
+    bind('btnBuyPrem', goToCheckout); bind('btnLogout', function(){ if (typeof MathAuth !== 'undefined') MathAuth.logout(); else if (auth) auth.signOut(); });
+    if (modalLogin) modalLogin.style.display = 'none';
+    if (modalStatus) modalStatus.innerHTML = 'Anda masuk sebagai <strong>' + esc(currentUser.email || namaUser()) + '</strong> (belum Premium).';
+  } else {
+    card.className = 'prem-card not-premium'; badge.className = 'prem-badge free'; badge.textContent = '🔒 Belum Login';
+    text.innerHTML = 'Kunci dan pembahasan soal nomor 1 sampai ' + FREE_LIMIT + ' gratis. Nomor ' + (FREE_LIMIT + 1) + ' dan seterusnya khusus anggota <strong>TKA Premium</strong>.';
+    actions.innerHTML = '<a href="login.html?redirect=cpnsbaru.html" class="prem-btn prem-btn-primary" id="btnLoginTop" style="text-decoration:none;">🔑 Masuk / Buat Akun</a><button type="button" class="prem-btn prem-btn-gold" id="btnBuyPrem">⭐ Beli Premium (Rp 10.000)</button><a href="login.html?tab=tab-voucher&redirect=cpnsbaru.html" class="prem-btn" style="background:#5c6bc0;color:white;text-decoration:none;display:inline-flex;align-items:center;">🎫 Voucher</a>';
+    bind('btnBuyPrem', goToCheckout);
+    if (modalLogin) modalLogin.style.display = 'inline-flex';
+    if (modalStatus) modalStatus.textContent = 'Anda belum login. Masuk atau beli paket untuk membuka kunci dan pembahasan.';
+  }
+}
+
+function terapkanKunciSoal(){
+  var arts = document.querySelectorAll('article.soal');
+  for (var i = 0; i < arts.length; i++) {
+    var a = arts[i];
+    var nomor = parseInt((a.id || '').replace('s', ''), 10);
+    if (!nomor) continue;
+    var kunci = terkunci(nomor);
+    a.classList.toggle('terkunci', kunci);
+    var bar = a.querySelector('.kuncibar');
+    if (kunci && !bar) {
+      bar = document.createElement('div'); bar.className = 'kuncibar';
+      var tx = document.createElement('span'); tx.textContent = '🔒 Kunci jawaban dan pembahasan soal ini khusus member Premium.';
+      var bt = document.createElement('button'); bt.type = 'button'; bt.className = 'prem-btn prem-btn-gold'; bt.textContent = 'Buka dengan Premium';
+      bt.addEventListener('click', openPremiumModal);
+      var bl = document.createElement('a'); bl.className = 'prem-btn prem-btn-primary'; bl.textContent = '🔑 Masuk / Voucher';
+      bl.href = 'login.html?redirect=cpnsbaru.html'; bl.style.textDecoration = 'none';
+      bar.appendChild(tx); bar.appendChild(bt); bar.appendChild(bl); a.appendChild(bar);
+    }
+    if (!kunci && bar) bar.parentNode.removeChild(bar);
+  }
+}
+function premiumBerubah(){
+  renderUserStatus();
+  terapkanKunciSoal();
+}
+
+document.addEventListener('DOMContentLoaded', function(){
+  var on = function(id, fn){ var b = document.getElementById(id); if (b) b.addEventListener('click', fn); };
+  on('premModalClose', closePremiumModal);
+  on('premModalDismiss', closePremiumModal);
+  on('premModalCheckout', goToCheckout);
+  on('premModalLogin', async function(){ await loginGoogle(); closePremiumModal(); });
+  var ov = document.getElementById('premModal');
+  if (ov) ov.addEventListener('click', function(e){ if (e.target.id === 'premModal') closePremiumModal(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closePremiumModal(); });
+  renderUserStatus();
+  terapkanKunciSoal();
+});
+
+if (auth && db) {
+  var dbRef = null;
+  auth.onAuthStateChanged(function(user){
+    currentUser = user; authLoaded = true;
+    if (dbRef) { dbRef.off(); dbRef = null; }
+    if (user) {
+      dbRef = db.ref('users/' + user.uid);
+      dbRef.on('value', function(snap){
+        var val = snap.val() || {};
+        var until = Math.max(Number(val.premium_until) || 0, Number(val.premiumExpired) || 0);
+        isPremium = checkPremiumStatus(val); premiumUntil = until || null;
+        premiumBerubah();
+      });
+    } else {
+      isPremium = false; premiumUntil = null; premiumBerubah();
+    }
+  });
+} else {
+  authLoaded = true;
+}
+</script>
+<script>
+(function(){
+  function coba(f){ try { f(); } catch(e){ if (window.console) console.warn(e); } }
+  var doc = document;
+  var q = doc.getElementById('q');
+  var aktif = 'Semua';
+
+  // rumus: satu kali untuk seluruh halaman
+  coba(function(){
+    if (window.renderMathInElement) {
+      window.renderMathInElement(doc.getElementById('isi'), {delimiters: [{left: '$', right: '$', display: false}], throwOnError: false});
+    }
+  });
+
+  // tema
+  coba(function(){
+    var t = null; try { t = localStorage.getItem('tema'); } catch(e){}
+    if (t) doc.documentElement.setAttribute('data-theme', t);
+  });
+  coba(function(){
+    doc.getElementById('tema').addEventListener('click', function(){
+      var cur = doc.documentElement.getAttribute('data-theme');
+      var gelap = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches;
+      var baru = (cur || (gelap ? 'dark' : 'light')) === 'dark' ? 'light' : 'dark';
+      doc.documentElement.setAttribute('data-theme', baru);
+      try { localStorage.setItem('tema', baru); } catch(e){}
+    });
+    doc.getElementById('cetak').addEventListener('click', function(){ window.print(); });
+  });
+
+  function terapkan(){
+    var kata = q.value.trim().toLowerCase();
+    var tampil = 0;
+    var tabs = doc.querySelectorAll('.tab');
+    for (var i = 0; i < tabs.length; i++) tabs[i].setAttribute('aria-pressed', tabs[i].getAttribute('data-f') === aktif ? 'true' : 'false');
+    var secs = doc.querySelectorAll('#isi section');
+    for (var s = 0; s < secs.length; s++) {
+      var sec = secs[s];
+      var cocok = aktif === 'Semua' || sec.getAttribute('data-elemen') === aktif;
+      var ada = false;
+      var kartu = sec.querySelectorAll('article.soal');
+      for (var k = 0; k < kartu.length; k++) {
+        var ok = cocok && (!kata || (kartu[k].getAttribute('data-cari') || '').indexOf(kata) !== -1);
+        kartu[k].hidden = !ok;
+        if (ok) { ada = true; tampil++; }
+      }
+      sec.hidden = !ada;
+    }
+    doc.getElementById('kosong').hidden = tampil !== 0;
+  }
+  coba(function(){
+    var tabs = doc.querySelectorAll('.tab');
+    for (var i = 0; i < tabs.length; i++) {
+      (function(b){ b.addEventListener('click', function(){ aktif = b.getAttribute('data-f'); terapkan(); }); })(tabs[i]);
+    }
+    q.addEventListener('input', terapkan);
+  });
+
+  coba(function(){
+    var cK = doc.getElementById('cKunci'), cP = doc.getElementById('cPemb');
+    cK.addEventListener('change', function(){
+      var a = doc.querySelectorAll('article.soal');
+      for (var i = 0; i < a.length; i++) { if (cK.checked) a[i].classList.add('kunci-aktif'); else a[i].classList.remove('kunci-aktif'); }
+    });
+    cP.addEventListener('change', function(){
+      var d = doc.querySelectorAll('details.pemb');
+      for (var i = 0; i < d.length; i++) { if (cP.checked) d[i].setAttribute('open', ''); else d[i].removeAttribute('open'); }
+    });
+    window.addEventListener('beforeprint', function(){
+      if (cP.checked) { var d = doc.querySelectorAll('details.pemb'); for (var i = 0; i < d.length; i++) d[i].setAttribute('open', ''); }
+    });
+  });
+})();
+</script>
+<script>
+(function(){
+  var KEY_CACHE='cpnsbaru_data_v1', KEY_SEEN='cpnsbaru_soal_dilihat';
+  var NAMA={TWK:'Tes Wawasan Kebangsaan (TWK)',TIU:'Tes Intelegensia Umum (TIU)',TKP:'Tes Karakteristik Pribadi (TKP)'};
+  var HUE={TWK:215,TIU:150,TKP:25};
+  var DATA=null, seen=null, baruIds=[], pesan='';
+  function ls(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  function h(t){var d=document.createElement('div');d.textContent=t==null?'':String(t);return d.innerHTML.replace(/"/g,'&quot;');}
+  function arr(x){
+    if(Array.isArray(x))return x;
+    if(x&&typeof x==='object')return Object.keys(x).sort(function(a,b){return a-b}).map(function(k){return x[k]});
+    return [];
+  }
+  function normal(d){
+    if(!d||typeof d!=='object')return null;
+    var soal=arr(d.soal).filter(Boolean).map(function(q){var c={};for(var k in q)c[k]=q[k];c.opsi=arr(q.opsi);c.skor=arr(q.skor);return c;});
+    if(!soal.length||!d.versi)return null;
+    soal.sort(function(a,b){return a.no-b.no});
+    return {versi:String(d.versi),diperbarui:d.diperbarui||'',soal:soal};
+  }
+  function terbaru(list){
+    var best=null;
+    list.forEach(function(d){if(d&&(!best||d.versi>best.versi))best=d;});
+    return best;
+  }
+  function bacaCache(){try{return normal(JSON.parse(ls(KEY_CACHE)))}catch(e){return null}}
+  function simpanCache(d){lsSet(KEY_CACHE,JSON.stringify(d));}
+  function bacaSeen(){try{var v=JSON.parse(ls(KEY_SEEN));return Array.isArray(v)?v:null}catch(e){return null}}
+  function simpanSeen(ids){lsSet(KEY_SEEN,JSON.stringify(ids));}
+
+  /* sumber 1: file cpnsbaru.js (cadangan, juga untuk offline) */
+  function muatJs(){
+    return new Promise(function(res){
+      var sc=document.createElement('script');
+      sc.src='cpnsbaru.js?t='+Date.now();
+      sc.onload=function(){sc.remove();res(normal(window.SOAL_CPNS))};
+      sc.onerror=function(){sc.remove();res(null)};
+      document.head.appendChild(sc);
+    });
+  }
+  /* sumber 2: Firebase Realtime Database, node soal_cpnsbaru */
+  function ambilFirebase(){
+    return new Promise(function(res){
+      if(typeof db==='undefined'||!db){res(null);return;}
+      var done=false;
+      var t=setTimeout(function(){if(!done){done=true;res(null)}},8000);
+      try{
+        db.ref('soal_cpnsbaru').once('value').then(function(s){
+          if(done)return;done=true;clearTimeout(t);res(normal(s.val()));
+        },function(){if(done)return;done=true;clearTimeout(t);res(null)});
+      }catch(e){if(!done){done=true;clearTimeout(t);res(null)}}
+    });
+  }
+
+  function hitungBaru(){
+    var all=DATA.soal.map(function(q){return q.no});
+    if(seen===null){seen=all;simpanSeen(all);baruIds=[];}
+    else baruIds=all.filter(function(n){return seen.indexOf(n)===-1});
+  }
+  function kunciIdx(q){
+    if(q.tipe==='TKP'){var m=Math.max.apply(null,q.skor),r=[];q.skor.forEach(function(s,i){if(s===m)r.push(i)});return r;}
+    return [q.kunci];
+  }
+  function artHTML(q){
+    var tkp=q.tipe==='TKP',L='ABCDE',kj=kunciIdx(q);
+    var cari=(q.no+' '+q.teks+' '+q.materi+' '+q.opsi.join(' ')).toLowerCase().replace(/\s+/g,' ');
+    var lis=q.opsi.map(function(o,i){
+      return '<li class="'+(kj.indexOf(i)>-1?'benar':'')+'"><span class="huruf">'+L[i]+'</span><span class="isi">'+h(o)+'</span></li>';
+    }).join('');
+    var ring=tkp?'Kunci: '+kj.map(function(i){return L[i]}).join(', ')+' (skor '+Math.max.apply(null,q.skor)+')':'Kunci: '+L[q.kunci];
+    var pemb=q.pembahasan||'';
+    if(tkp&&q.skor.length)pemb+=' Skor tiap pilihan: '+q.skor.map(function(s,i){return L[i]+' = '+s}).join(', ')+'.';
+    var baru=baruIds.indexOf(q.no)>-1;
+    return '<article class="soal kunci-aktif'+(baru?' baru':'')+'" id="s'+q.no+'" style="--h:'+((HUE[q.kategori]||200)+(q.no%5)*4)+'" data-elemen="'+h(q.kategori)+'" data-cari="'+h(cari)+'">'
+      +'<div class="kepala"><span class="no">'+q.no+'</span>'+(baru?'<span class="tag nb">BARU</span>':'')+'<span class="tag">'+h(q.materi)+'</span><span class="tag">'+(tkp?'Skala poin 1-5':'Pilihan ganda')+'</span></div>'
+      +'<p class="teks">'+h(q.teks).replace(/\n/g,'<br>')+'</p><ol class="pilihan">'+lis+'</ol><div class="ringkas">'+h(ring)+'</div>'
+      +'<details class="pemb"><summary>Pembahasan</summary><div class="pemb-isi">'+h(pemb)+'</div></details></article>';
+  }
+  function render(){
+    var isi=document.getElementById('isi'),kosong=document.getElementById('kosong');
+    Array.prototype.slice.call(isi.querySelectorAll('section')).forEach(function(s){s.remove()});
+    var cK=document.getElementById('cKunci'),cP=document.getElementById('cPemb');
+    ['TWK','TIU','TKP'].forEach(function(k){
+      var l=DATA.soal.filter(function(q){return q.kategori===k});
+      if(!l.length)return;
+      var sec=document.createElement('section');
+      sec.setAttribute('data-elemen',k);
+      sec.innerHTML='<h2 class="bagian">'+NAMA[k]+'</h2>'+l.map(artHTML).join('');
+      isi.insertBefore(sec,kosong);
+    });
+    Array.prototype.forEach.call(isi.querySelectorAll('article.soal'),function(a){
+      if(cK&&!cK.checked)a.classList.remove('kunci-aktif');
+    });
+    if(cP&&cP.checked)Array.prototype.forEach.call(isi.querySelectorAll('details.pemb'),function(d){d.setAttribute('open','')});
+    var tabs=document.querySelectorAll('.tab');
+    Array.prototype.forEach.call(tabs,function(t){
+      var f=t.getAttribute('data-f'),sm=t.querySelector('small');
+      if(sm)sm.textContent=f==='Semua'?DATA.soal.length:DATA.soal.filter(function(q){return q.kategori===f}).length;
+    });
+    var no=DATA.soal.map(function(q){return q.no});
+    var sj=document.getElementById('subjudul');
+    if(sj)sj.textContent=DATA.soal.length+' soal, nomor '+Math.min.apply(null,no)+' sampai '+Math.max.apply(null,no)+', lengkap dengan kunci dan pembahasan (soal 141 sampai 145 gratis, soal 146 dan seterusnya untuk member Premium)';
+    if(typeof terapkanKunciSoal==='function')terapkanKunciSoal();
+    var on=document.querySelector('.tab[aria-pressed="true"]');
+    if(on&&on.getAttribute('data-f')!=='Semua')on.click();
+    renderInfo();
+  }
+  function renderInfo(){
+    var el=document.getElementById('infoSoal');if(!el||!DATA)return;
+    var meta='Versi '+h(DATA.versi)+' &middot; diperbarui '+h(DATA.diperbarui)+' &middot; '+DATA.soal.length+' soal';
+    var ps=pesan?'<div class="meta">'+h(pesan)+'</div>':'';
+    if(baruIds.length){
+      el.innerHTML='<div class="infobox baru"><b>Ada '+baruIds.length+' soal baru</b> sejak kunjungan terakhir Anda.<div class="actrow"><button type="button" class="prem-btn prem-btn-primary" data-act="lihatbaru">Lihat soal baru</button> <button type="button" class="prem-btn" data-act="dilihat">Tandai sudah dilihat</button> <button type="button" class="prem-btn" data-act="cek">Cek pembaruan</button></div><div class="meta">'+meta+'</div>'+ps+'</div>';
+    }else{
+      el.innerHTML='<div class="infobox"><b>Soal sudah yang terbaru.</b> <button type="button" class="prem-btn" data-act="cek">Cek pembaruan</button><div class="meta">'+meta+'</div>'+ps+'</div>';
+    }
+  }
+  function cek(auto){
+    pesan='Memeriksa pembaruan...';renderInfo();
+    var js=auto?Promise.resolve(null):muatJs();
+    return Promise.all([js,ambilFirebase()]).then(function(r){
+      var fb=r[1],best=terbaru([DATA,r[0],fb]);
+      if(best&&best.versi!==DATA.versi){
+        var lama=DATA.soal.length;
+        DATA=best;simpanCache(DATA);hitungBaru();
+        var t=DATA.soal.length-lama;
+        pesan='Pembaruan ditemukan: versi '+DATA.versi+(t>0?', '+t+' soal ditambahkan.':'.');
+        render();
+      }else{
+        pesan=auto?'':(fb||r[0]?'Belum ada pembaruan. Soal Anda sudah yang terbaru.':'Tidak bisa memeriksa pembaruan. Periksa koneksi internet lalu coba lagi.');
+        renderInfo();
+      }
+    });
+  }
+  function lihatBaru(){
+    var s=document.querySelector('.tab[data-f="Semua"]');if(s)s.click();
+    var a=document.querySelector('article.soal.baru');
+    if(a)a.scrollIntoView({block:'center'});
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target&&e.target.getAttribute&&e.target.getAttribute('data-act');
+    if(!a)return;
+    if(a==='cek')cek(false);
+    if(a==='dilihat'){seen=DATA.soal.map(function(q){return q.no});simpanSeen(seen);baruIds=[];pesan='';render();}
+    if(a==='lihatbaru')lihatBaru();
+  });
+  function mulai(){
+    hitungBaru();render();
+    cek(true);   // tarik versi terbaru dari Firebase di latar belakang
+  }
+  seen=bacaSeen();
+  var cache=bacaCache();
+  muatJs().then(function(js){
+    DATA=terbaru([js,cache]);
+    if(!DATA){
+      document.getElementById('infoSoal').innerHTML='<div class="infobox"><b>Soal belum bisa dimuat.</b> Letakkan cpnsbaru.js di folder yang sama dengan cpnsbaru.html, atau pastikan perangkat online agar soal diambil dari server, lalu muat ulang halaman.</div>';
+      ambilFirebase().then(function(fb){if(fb){DATA=fb;simpanCache(DATA);mulai();}});
+      return;
+    }
+    simpanCache(DATA);mulai();
+  });
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+(function () {
+if (!window.auth || !window.db) {
+  window.bukaCheckout = function () { alert('Layanan pembayaran butuh koneksi internet. Coba lagi setelah online.'); };
+  return;
+}
+
+// ============================================================
+// 📦 CONFIG & DOM
+// ============================================================
+const nameEl = document.getElementById("name");
+const emailEl = document.getElementById("email");
+const phoneEl = document.getElementById("phone");
+const productEl = document.getElementById("product");
+const priceEl = document.getElementById("price");
+const statusEl = document.getElementById("status");
+const formEl = document.getElementById("form");
+const loginSection = document.getElementById("loginSection");
+const loginBtn = document.getElementById("loginBtn");
+
+let currentUser = null;
+let userToken = null;
+let products = {};
+
+// ============================================================
+// 🔍 DATA CHECKOUT (dikirim dari tombol Beli lewat bukaCheckout)
+// ============================================================
+function setCheckoutData(p) {
+  p = p || {};
+  window._checkoutData = {
+    productId: p.productId || null,
+    productName: p.productName || null,
+    price: p.price ? parseInt(p.price) : null,
+    token: p.token ? parseInt(p.token) : null,
+    phone: p.phone || null,
+    name: p.name || null
+  };
+}
+setCheckoutData({});
+
+// ============================================================
+// 🧪 FALLBACK PRODUK
+// ============================================================
+const FALLBACK_PRODUCTS = {
+  "premium_1bulan": {
+    name: "Langganan TKA Premium (1 Bulan)",
+    price: 10000,
+    description: "Akses 5 Sesi Latihan TKA Matematika Selama 1 Bulan",
+    token_amount: 0,
+    type: "subscription"
+  },
+  "token_50": {
+    name: "Starter",
+    price: 10000,
+    description: "50 Token",
+    token_amount: 50
+  },
+  "token_200": {
+    name: "Pro",
+    price: 35000,
+    description: "200 Token",
+    token_amount: 200
+  },
+  "token_500": {
+    name: "Business",
+    price: 75000,
+    description: "500 Token",
+    token_amount: 500
+  },
+  "token_1500": {
+    name: "Enterprise",
+    price: 150000,
+    description: "1500 Token",
+    token_amount: 1500
+  }
+};
+
+// ============================================================
+// 📋 HELPER FUNCTIONS
+// ============================================================
+function setStatus(message, type = "info") {
+  statusEl.innerHTML = message;
+  statusEl.className = `status ${type}`;
+}
+function validPhone(phone) { return /^08[0-9]{8,13}$/.test(phone); }
+function formatRupiah(amount) { return `Rp ${Number(amount).toLocaleString("id-ID")}`; }
+function getTokenAmountFromKey(key) {
+  if (key.startsWith('token_')) {
+    const num = parseInt(key.split('_')[1], 10);
+    return isNaN(num) ? 0 : num;
+  }
+  return 0;
+}
+
+// 🔍 Cari produk berdasarkan berbagai kriteria
+function findProductKey(productData, targetId, targetName, targetPrice) {
+  // 1. Coba berdasarkan ID
+  if (targetId && productData[targetId]) return targetId;
+
+  // 2. Coba berdasarkan nama (case-insensitive)
+  if (targetName) {
+    const normalized = targetName.toLowerCase().trim();
+    for (const key in productData) {
+      if (productData[key].name.toLowerCase() === normalized) {
+        return key;
+      }
+    }
+  }
+
+  // 3. Coba berdasarkan harga
+  if (targetPrice) {
+    for (const key in productData) {
+      if (productData[key].price === targetPrice) {
+        return key;
+      }
+    }
+  }
+
+  return null;
+}
+
+function renderProducts(productData) {
+  // Injeksi produk kustom bila dikirim via URL query (misal: jualan poster / langganan TKA)
+  const data = window._checkoutData;
+  if (data && (data.productId || data.productName)) {
+    const customKey = data.productId || 'custom_order';
+    if (!productData[customKey]) {
+      const isPremium = customKey === 'premium_1bulan' || customKey.includes('premium');
+      productData[customKey] = {
+        name: data.productName || (isPremium ? 'Langganan TKA Premium (1 Bulan)' : 'Paket Pesanan Khusus'),
+        price: data.price || (isPremium ? 10000 : 0),
+        token_amount: data.token || 0,
+        description: data.productName || (isPremium ? 'Akses 5 Sesi Latihan TKA Matematika Selama 1 Bulan' : 'Pesanan Khusus'),
+        type: isPremium ? 'subscription' : 'one_time'
+      };
+    }
+  }
+
+  productEl.innerHTML = '<option value="">-- Pilih Produk --</option>';
+  let hasProduct = false;
+  for (const key in productData) {
+    const p = productData[key];
+    if (p && p.name && p.price) {
+      hasProduct = true;
+      const opt = document.createElement("option");
+      opt.value = key;
+      opt.textContent = `${p.name} - ${formatRupiah(p.price)}`;
+      productEl.appendChild(opt);
+    }
+  }
+  if (!hasProduct) {
+    productEl.innerHTML = '<option value="">❌ Tidak ada produk tersedia</option>';
+    setStatus("⚠️ Belum ada produk yang tersedia", "warning");
+  }
+
+  // ======================= OTOMATIS PILIH PRODUK =======================
+  if (data && (data.productId || data.productName || data.price)) {
+    const foundKey = findProductKey(productData, data.productId, data.productName, data.price);
+    if (foundKey) {
+      productEl.value = foundKey;
+      productEl.disabled = true;
+      productEl.dispatchEvent(new Event('change'));
+      validateForm();
+    }
+  }
+}
+
+// ============================================================
+// 👤 TAMPILKAN FORM & LOAD USER DATA
+// ============================================================
+function enableCheckout(user) {
+  nameEl.value = user.displayName || user.name || window._checkoutData.name || "User";
+  emailEl.value = user.email || "";
+  if (window._checkoutData.phone) {
+    phoneEl.value = window._checkoutData.phone;
+  }
+  formEl.style.display = 'block';
+  loginSection.style.display = 'none';
+  const displayName = user.displayName || user.name || 'Pengguna';
+  setStatus(`✅ Login berhasil sebagai <strong>${displayName}</strong>`, 'success');
+
+  if (user.uid) {
+    const userRef = db.ref(`users/${user.uid}`);
+    userRef.once('value').then(snap => {
+      const data = snap.val() || {};
+      const badge = document.getElementById('creditBadge');
+      if (typeof data.credits === 'number') {
+        window._userCredits = data.credits;
+        if (badge) {
+          badge.style.display = 'block';
+          badge.textContent = `Kredit saat ini: ${data.credits}`;
+        }
+      }
+      if (data.phone && !phoneEl.value) {
+        phoneEl.value = data.phone;
+      }
+      validateForm();
+    }).catch(err => {
+      console.warn("Gagal membaca profil user:", err);
+    });
+  }
+
+  loadProducts();
+  validateForm();
+}
+
+function showLoginRequired() {
+  formEl.style.display = 'none';
+  loginSection.style.display = 'block';
+  setStatus('🔐 Login diperlukan untuk melanjutkan pembayaran', 'warning');
+}
+
+// ============================================================
+// 🔐 AUTH STATE (memakai auth & db milik halaman utama)
+// ============================================================
+let viewOpen = false;
+auth.onAuthStateChanged(async user => {
+  currentUser = user || null;
+  userToken = null;
+  if (user) {
+    try { userToken = await user.getIdToken(); } catch (err) { console.warn("Gagal get token:", err); }
+  }
+  if (!viewOpen) return;
+  if (user) enableCheckout(user);
+  else { showLoginRequired(); loadProducts(); }
+});
+
+// ============================================================
+// 📦 LOAD PRODUCTS
+// ============================================================
+async function loadProducts() {
+  try {
+    const snap = await Promise.race([
+      db.ref("product").once("value"),
+      new Promise((_, reject) => setTimeout(() => reject(new Error("Timeout")), 2500))
+    ]);
+    const data = snap.val() || {};
+    if (data && Object.keys(data).length > 0) {
+      for (const key in data) {
+        if (!data[key].token_amount) data[key].token_amount = getTokenAmountFromKey(key);
+      }
+      products = { ...FALLBACK_PRODUCTS, ...data };
+      renderProducts(products);
+    } else {
+      products = { ...FALLBACK_PRODUCTS };
+      renderProducts(products);
+    }
+  } catch (err) {
+    products = { ...FALLBACK_PRODUCTS };
+    renderProducts(products);
+  }
+  validateForm();
+}
+
+// ============================================================
+// ============================================================
+// ✅ QRIS DANA DINAMIS (EMVCo Toko Poster Math315)
+// ============================================================
+const QRIS_STATIC_DANA = "00020101021126570011ID.DANA.WWW011893600915383556205402098355620540303UMI51440014ID.CO.QRIS.WWW0215ID10253755165860303UMI5204899953033605802ID5919Toko Poster Math3156014Kota Pekanbaru6105393936304DC0D";
+
+function calculateCRC16(str) {
+  let crc = 0xFFFF;
+  for (let i = 0; i < str.length; i++) {
+    crc ^= str.charCodeAt(i) << 8;
+    for (let j = 0; j < 8; j++) {
+      if ((crc & 0x8000) !== 0) {
+        crc = ((crc << 1) ^ 0x1021) & 0xFFFF;
+      } else {
+        crc = (crc << 1) & 0xFFFF;
+      }
+    }
+  }
+  return (crc & 0xFFFF).toString(16).toUpperCase().padStart(4, '0');
+}
+
+function generateDynamicQris(nominal) {
+  let qris = QRIS_STATIC_DANA.trim();
+  if (qris.includes('6304')) {
+    qris = qris.substring(0, qris.lastIndexOf('6304'));
+  }
+  qris = qris.replace("010211", "010212");
+
+  const nominalStr = parseInt(nominal, 10).toString();
+  const lenStr = nominalStr.length.toString().padStart(2, '0');
+  const tag54 = `54${lenStr}${nominalStr}`;
+
+  const parts = qris.split("5802ID");
+  const newQrisWithoutCrc = `${parts[0]}${tag54}5802ID${parts[1]}6304`;
+  const newCrc = calculateCRC16(newQrisWithoutCrc);
+
+  return `${newQrisWithoutCrc}${newCrc}`;
+}
+
+let currentInvoiceNo = null;
+let currentQrisAmount = 0;
+let currentShippingCost = 0;
+let selectedShippingService = null;
+
+// ============================================================
+// 🚚 LOGIKA RAJAONGKIR PENGIRIMAN FISIK
+// ============================================================
+const needShippingEl = document.getElementById("needShipping");
+const shippingSectionEl = document.getElementById("shippingSection");
+const shippingProvinceEl = document.getElementById("shippingProvince");
+const shippingCityEl = document.getElementById("shippingCity");
+const shippingCourierEl = document.getElementById("shippingCourier");
+const shippingServiceEl = document.getElementById("shippingService");
+const shippingCostSummaryEl = document.getElementById("shippingCostSummary");
+const summaryProductPriceEl = document.getElementById("summaryProductPrice");
+const summaryShippingCostEl = document.getElementById("summaryShippingCost");
+const summaryTotalPriceEl = document.getElementById("summaryTotalPrice");
+
+const SHIPPING_API_BASE = window.location.origin.includes("localhost") || window.location.origin.includes("127.0.0.1")
+  ? "http://localhost:5000"
+  : "";
+
+const CLIENT_PROVINCES = [
+  { province_id: "1", province: "Bali" },
+  { province_id: "2", province: "Bangka Belitung" },
+  { province_id: "3", province: "Banten" },
+  { province_id: "4", province: "Bengkulu" },
+  { province_id: "5", province: "DI Yogyakarta" },
+  { province_id: "6", province: "DKI Jakarta" },
+  { province_id: "7", province: "Gorontalo" },
+  { province_id: "8", province: "Jambi" },
+  { province_id: "9", province: "Jawa Barat" },
+  { province_id: "10", province: "Jawa Tengah" },
+  { province_id: "11", province: "Jawa Timur" },
+  { province_id: "12", province: "Kalimantan Barat" },
+  { province_id: "13", province: "Kalimantan Selatan" },
+  { province_id: "14", province: "Kalimantan Tengah" },
+  { province_id: "15", province: "Kalimantan Timur" },
+  { province_id: "16", province: "Kalimantan Utara" },
+  { province_id: "17", province: "Kepulauan Riau" },
+  { province_id: "18", province: "Lampung" },
+  { province_id: "19", province: "Maluku" },
+  { province_id: "20", province: "Maluku Utara" },
+  { province_id: "21", province: "Nanggroe Aceh Darussalam (NAD)" },
+  { province_id: "22", province: "Nusa Tenggara Barat (NTB)" },
+  { province_id: "23", province: "Nusa Tenggara Timur (NTT)" },
+  { province_id: "24", province: "Papua" },
+  { province_id: "25", province: "Papua Barat" },
+  { province_id: "26", province: "Riau" },
+  { province_id: "27", province: "Sulawesi Barat" },
+  { province_id: "28", province: "Sulawesi Selatan" },
+  { province_id: "29", province: "Sulawesi Tengah" },
+  { province_id: "30", province: "Sulawesi Tenggara" },
+  { province_id: "31", province: "Sulawesi Utara" },
+  { province_id: "32", province: "Sumatera Barat" },
+  { province_id: "33", province: "Sumatera Selatan" },
+  { province_id: "34", province: "Sumatera Utara" }
+];
+
+const CLIENT_CITIES = [
+  // DKI Jakarta (6)
+  { city_id: "151", province_id: "6", province: "DKI Jakarta", type: "Kota", city_name: "Jakarta Barat" },
+  { city_id: "152", province_id: "6", province: "DKI Jakarta", type: "Kota", city_name: "Jakarta Pusat" },
+  { city_id: "153", province_id: "6", province: "DKI Jakarta", type: "Kota", city_name: "Jakarta Selatan" },
+  { city_id: "154", province_id: "6", province: "DKI Jakarta", type: "Kota", city_name: "Jakarta Timur" },
+  { city_id: "155", province_id: "6", province: "DKI Jakarta", type: "Kota", city_name: "Jakarta Utara" },
+
+  // Jawa Barat (9)
+  { city_id: "22", province_id: "9", province: "Jawa Barat", type: "Kota", city_name: "Bandung" },
+  { city_id: "23", province_id: "9", province: "Jawa Barat", type: "Kabupaten", city_name: "Bandung" },
+  { city_id: "54", province_id: "9", province: "Jawa Barat", type: "Kota", city_name: "Bekasi" },
+  { city_id: "55", province_id: "9", province: "Jawa Barat", type: "Kabupaten", city_name: "Bekasi" },
+  { city_id: "78", province_id: "9", province: "Jawa Barat", type: "Kota", city_name: "Bogor" },
+  { city_id: "79", province_id: "9", province: "Jawa Barat", type: "Kabupaten", city_name: "Bogor" },
+  { city_id: "115", province_id: "9", province: "Jawa Barat", type: "Kota", city_name: "Depok" },
+  { city_id: "468", province_id: "9", province: "Jawa Barat", type: "Kota", city_name: "Tasikmalaya" },
+  { city_id: "108", province_id: "9", province: "Jawa Barat", type: "Kota", city_name: "Cirebon" },
+
+  // Banten (3)
+  { city_id: "455", province_id: "3", province: "Banten", type: "Kota", city_name: "Tangerang" },
+  { city_id: "456", province_id: "3", province: "Banten", type: "Kota", city_name: "Tangerang Selatan" },
+  { city_id: "457", province_id: "3", province: "Banten", type: "Kabupaten", city_name: "Tangerang" },
+  { city_id: "402", province_id: "3", province: "Banten", type: "Kota", city_name: "Serang" },
+  { city_id: "106", province_id: "3", province: "Banten", type: "Kota", city_name: "Cilegon" },
+
+  // Jawa Tengah (10)
+  { city_id: "398", province_id: "10", province: "Jawa Tengah", type: "Kota", city_name: "Semarang" },
+  { city_id: "399", province_id: "10", province: "Jawa Tengah", type: "Kabupaten", city_name: "Semarang" },
+  { city_id: "444", province_id: "10", province: "Jawa Tengah", type: "Kota", city_name: "Surakarta (Solo)" },
+  { city_id: "74", province_id: "10", province: "Jawa Tengah", type: "Kabupaten", city_name: "Banyumas (Purwokerto)" },
+  { city_id: "249", province_id: "10", province: "Jawa Tengah", type: "Kota", city_name: "Magelang" },
+  { city_id: "427", province_id: "10", province: "Jawa Tengah", type: "Kabupaten", city_name: "Sragen" },
+  { city_id: "433", province_id: "10", province: "Jawa Tengah", type: "Kabupaten", city_name: "Sukoharjo" },
+
+  // DI Yogyakarta (5)
+  { city_id: "501", province_id: "5", province: "DI Yogyakarta", type: "Kota", city_name: "Yogyakarta" },
+  { city_id: "419", province_id: "5", province: "DI Yogyakarta", type: "Kabupaten", city_name: "Sleman" },
+  { city_id: "39", province_id: "5", province: "DI Yogyakarta", type: "Kabupaten", city_name: "Bantul" },
+  { city_id: "135", province_id: "5", province: "DI Yogyakarta", type: "Kabupaten", city_name: "Gunung Kidul" },
+  { city_id: "210", province_id: "5", province: "DI Yogyakarta", type: "Kabupaten", city_name: "Kulon Progo" },
+
+  // Jawa Timur (11)
+  { city_id: "444", province_id: "11", province: "Jawa Timur", type: "Kota", city_name: "Surabaya" },
+  { city_id: "255", province_id: "11", province: "Jawa Timur", type: "Kota", city_name: "Malang" },
+  { city_id: "409", province_id: "11", province: "Jawa Timur", type: "Kabupaten", city_name: "Sidoarjo" },
+  { city_id: "133", province_id: "11", province: "Jawa Timur", type: "Kabupaten", city_name: "Gresik" },
+  { city_id: "178", province_id: "11", province: "Jawa Timur", type: "Kota", city_name: "Kediri" },
+  { city_id: "250", province_id: "11", province: "Jawa Timur", type: "Kota", city_name: "Madiun" },
+
+  // Bali (1)
+  { city_id: "114", province_id: "1", province: "Bali", type: "Kota", city_name: "Denpasar" },
+  { city_id: "17", province_id: "1", province: "Bali", type: "Kabupaten", city_name: "Badung" },
+
+  // Sumatera & Lainnya
+  { city_id: "278", province_id: "34", province: "Sumatera Utara", type: "Kota", city_name: "Medan" },
+  { city_id: "318", province_id: "32", province: "Sumatera Barat", type: "Kota", city_name: "Padang" },
+  { city_id: "350", province_id: "26", province: "Riau", type: "Kota", city_name: "Pekanbaru" },
+  { city_id: "327", province_id: "33", province: "Sumatera Selatan", type: "Kota", city_name: "Palembang" },
+  { city_id: "21", province_id: "18", province: "Lampung", type: "Kota", city_name: "Bandar Lampung" },
+  { city_id: "254", province_id: "28", province: "Sulawesi Selatan", type: "Kota", city_name: "Makassar" },
+  { city_id: "387", province_id: "15", province: "Kalimantan Timur", type: "Kota", city_name: "Samarinda" },
+  { city_id: "19", province_id: "15", province: "Kalimantan Timur", type: "Kota", city_name: "Balikpapan" }
+];
+
+let provincesLoaded = false;
+
+async function loadProvinces() {
+  if (provincesLoaded) return;
+  shippingProvinceEl.innerHTML = '<option value="">⏳ Memuat daftar provinsi...</option>';
+  
+  let list = [];
+  try {
+    if (SHIPPING_API_BASE) {
+      const res = await fetch(`${SHIPPING_API_BASE}/api/shipping/provinces`);
+      if (res.ok) {
+        list = await res.json();
+      }
+    }
+  } catch (err) {
+    console.warn("Backend shipping endpoint offline, using client data:", err);
+  }
+
+  if (!list || !list.length) {
+    list = CLIENT_PROVINCES;
+  }
+
+  shippingProvinceEl.innerHTML = '<option value="">-- Pilih Provinsi --</option>';
+  list.forEach(prov => {
+    const opt = document.createElement("option");
+    opt.value = prov.province_id;
+    opt.textContent = prov.province;
+    shippingProvinceEl.appendChild(opt);
+  });
+  provincesLoaded = true;
+}
+
+async function loadCities(provinceId) {
+  if (!provinceId) {
+    shippingCityEl.innerHTML = '<option value="">-- Pilih Kota --</option>';
+    shippingCityEl.disabled = true;
+    return;
+  }
+  shippingCityEl.disabled = true;
+  shippingCityEl.innerHTML = '<option value="">⏳ Memuat kota/kabupaten...</option>';
+
+  let list = [];
+  try {
+    if (SHIPPING_API_BASE) {
+      const res = await fetch(`${SHIPPING_API_BASE}/api/shipping/cities?provinceId=${provinceId}`);
+      if (res.ok) {
+        list = await res.json();
+      }
+    }
+  } catch (err) {
+    console.warn("Backend cities endpoint offline, using client data:", err);
+  }
+
+  if (!list || !list.length) {
+    list = CLIENT_CITIES.filter(c => String(c.province_id) === String(provinceId));
+    if (list.length === 0) {
+      list = [{ city_id: "0", province_id: provinceId, type: "Wilayah", city_name: "Semua Kota di Provinsi Ini" }];
+    }
+  }
+
+  shippingCityEl.innerHTML = '<option value="">-- Pilih Kota / Kabupaten --</option>';
+  list.forEach(city => {
+    const opt = document.createElement("option");
+    opt.value = city.city_id;
+    opt.textContent = `${city.type || 'Kota'} ${city.city_name}`;
+    shippingCityEl.appendChild(opt);
+  });
+  shippingCityEl.disabled = false;
+}
+
+async function calculateShipping() {
+  const destinationCityId = shippingCityEl.value;
+  const courier = shippingCourierEl.value;
+  if (!destinationCityId) {
+    shippingServiceEl.innerHTML = '<option value="">-- Pilih Layanan Kurir --</option>';
+    shippingServiceEl.disabled = true;
+    currentShippingCost = 0;
+    updateShippingSummary();
+    updateQrisDisplay();
+    return;
+  }
+
+  shippingServiceEl.disabled = true;
+  shippingServiceEl.innerHTML = '<option value="">⏳ Menghitung ongkir...</option>';
+
+  let costs = [];
+  try {
+    if (SHIPPING_API_BASE) {
+      const res = await fetch(`${SHIPPING_API_BASE}/api/shipping/cost`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          destinationCityId,
+          courier,
+          customWeightInGram: 1000
+        })
+      });
+      if (res.ok) {
+        const result = await res.json();
+        costs = result.results?.[0]?.costs || [];
+      }
+    }
+  } catch (err) {
+    console.warn("Backend cost calculation offline, using standard rate table:", err);
+  }
+
+  // Fallback standar bila live tanpa server backend terpisah
+  if (!costs || !costs.length) {
+    const baseRate = courier === 'pos' ? 18000 : courier === 'tiki' ? 22000 : 20000;
+    costs = [
+      { service: 'REG', description: 'Layanan Reguler', cost: [{ value: baseRate, etd: '2-4' }] },
+      { service: 'EXP', description: 'Layanan Cepat / Express', cost: [{ value: baseRate + 12000, etd: '1-2' }] }
+    ];
+  }
+
+  shippingServiceEl.innerHTML = '<option value="">-- Pilih Layanan Pengiriman --</option>';
+  costs.forEach((c, idx) => {
+    const costVal = c.cost?.[0]?.value || 0;
+    const etd = c.cost?.[0]?.etd ? ` (${c.cost[0].etd} hari)` : '';
+    const opt = document.createElement("option");
+    opt.value = costVal;
+    opt.dataset.service = c.service;
+    opt.dataset.desc = c.description;
+    opt.textContent = `${c.service} - ${formatRupiah(costVal)}${etd}`;
+    shippingServiceEl.appendChild(opt);
+    if (idx === 0) {
+      opt.selected = true;
+      currentShippingCost = costVal;
+      selectedShippingService = `${courier.toUpperCase()} ${c.service}`;
+    }
+  });
+  shippingServiceEl.disabled = false;
+
+  updateShippingSummary();
+  updateQrisDisplay();
+  validateForm();
+}
+
+function updateShippingSummary() {
+  const selectedKey = productEl.value;
+  const product = products[selectedKey];
+  const productPrice = product ? Number(product.price) : 0;
+
+  if (needShippingEl.checked && currentShippingCost > 0) {
+    shippingCostSummaryEl.style.display = "block";
+    summaryProductPriceEl.textContent = formatRupiah(productPrice);
+    summaryShippingCostEl.textContent = `+ ${formatRupiah(currentShippingCost)}`;
+    summaryTotalPriceEl.textContent = formatRupiah(productPrice + currentShippingCost);
+  } else {
+    shippingCostSummaryEl.style.display = "none";
+  }
+}
+
+needShippingEl.addEventListener("change", () => {
+  if (needShippingEl.checked) {
+    shippingSectionEl.style.display = "block";
+    loadProvinces();
+  } else {
+    shippingSectionEl.style.display = "none";
+    currentShippingCost = 0;
+    selectedShippingService = null;
+  }
+  updateShippingSummary();
+  updateQrisDisplay();
+  validateForm();
+});
+
+shippingProvinceEl.addEventListener("change", (e) => {
+  loadCities(e.target.value);
+  currentShippingCost = 0;
+  updateShippingSummary();
+  updateQrisDisplay();
+});
+
+shippingCityEl.addEventListener("change", calculateShipping);
+shippingCourierEl.addEventListener("change", calculateShipping);
+shippingServiceEl.addEventListener("change", (e) => {
+  currentShippingCost = Number(e.target.value) || 0;
+  const opt = e.target.selectedOptions[0];
+  if (opt && opt.dataset.service) {
+    selectedShippingService = `${shippingCourierEl.value.toUpperCase()} ${opt.dataset.service}`;
+  }
+  updateShippingSummary();
+  updateQrisDisplay();
+  validateForm();
+});
+
+function getSelectedPaymentChannel() {
+  return 'qris';
+}
+
+function updateQrisDisplay() {
+  const selectedKey = productEl.value;
+  const product = products[selectedKey];
+  const channel = getSelectedPaymentChannel();
+  const qrisContainer = document.getElementById("qrisContainer");
+
+  if (channel === 'qris' && product && currentUser) {
+    qrisContainer.style.display = 'block';
+
+    if (!currentInvoiceNo) {
+      currentInvoiceNo = `INV-DANA-${Date.now().toString().slice(-6)}-${Math.floor(100 + Math.random() * 900)}`;
+    }
+    
+    // Total QRIS = Harga Produk + Ongkos Kirim (bila ada)
+    currentQrisAmount = Number(product.price) + (needShippingEl.checked ? currentShippingCost : 0);
+
+    document.getElementById("qrisAmountDisplay").textContent = formatRupiah(currentQrisAmount);
+    const shippingInfo = (needShippingEl.checked && selectedShippingService) ? ` + Ongkir ${selectedShippingService}` : '';
+    document.getElementById("qrisInvoiceDisplay").textContent = `${currentInvoiceNo} • ${product.name}${shippingInfo}`;
+
+    // Render QRCode QRIS DANA Dinamis (Standar EMVCo Bank Indonesia)
+    const qrDisplay = document.getElementById("qrisQrDisplay");
+    qrDisplay.innerHTML = "";
+    
+    const qrContent = generateDynamicQris(currentQrisAmount);
+    
+    new QRCode(qrDisplay, {
+      text: qrContent,
+      width: 170,
+      height: 170,
+      colorDark : "#000000",
+      colorLight : "#ffffff",
+      correctLevel : QRCode.CorrectLevel.M
+    });
+
+    // Simpan transaksi pending QRIS DANA ke Firebase
+    savePendingQrisTransaction(currentInvoiceNo, product, selectedKey);
+  } else {
+    qrisContainer.style.display = 'none';
+  }
+}
+
+let currentTxListener = null;
+
+function listenToTransactionStatus(invoiceNo) {
+  if (!invoiceNo) return;
+  if (currentTxListener) {
+    db.ref(`transactions/${currentTxListener}`).off();
+  }
+  currentTxListener = invoiceNo;
+  db.ref(`transactions/${invoiceNo}`).on('value', (snap) => {
+    const val = snap.val();
+    if (val && (val.status === 'paid' || val.status === 'success' || val.status === 'settlement')) {
+      setStatus("🎉 Pembayaran berhasil diverifikasi! Langganan Anda telah aktif.", "success");
+      const selectedKey = productEl.value;
+      const isSub = selectedKey === 'premium_1bulan' || (val.product_id && val.product_id.includes('premium'));
+      setTimeout(() => {
+        if (isSub) {
+          window.tutupCheckout();
+        } else {
+          window.tutupCheckout();
+        }
+      }, 2000);
+    }
+  });
+}
+
+async function savePendingQrisTransaction(invoiceNo, product, selectedKey) {
+  if (!currentUser) return;
+  try {
+    const isSubscription = selectedKey === 'premium_1bulan' || (selectedKey && selectedKey.includes('premium'));
+    await db.ref(`transactions/${invoiceNo}`).update({
+      customer_name: nameEl.value.trim() || currentUser.displayName || 'Customer',
+      customer_email: emailEl.value.trim() || currentUser.email || '',
+      product_name: product.name,
+      product_id: selectedKey,
+      product_type: isSubscription ? 'subscription' : 'token',
+      subscription_period_months: isSubscription ? 1 : 0,
+      amount: product.price,
+      token_amount: product.token_amount || 0,
+      payment_provider: 'QRIS_DANA',
+      payment_method: 'QRIS',
+      status: 'pending',
+      uid: currentUser.uid,
+      user_id: currentUser.uid,
+      created_at: Date.now()
+    });
+    listenToTransactionStatus(invoiceNo);
+  } catch (e) {
+    console.warn("Gagal auto-record transaksi pending QRIS:", e);
+  }
+}
+
+// Handler Download Gambar QRIS ke Galeri (Solusi A)
+document.getElementById("downloadQrisBtn").addEventListener("click", () => {
+  const container = document.getElementById("qrisQrDisplay");
+  const qrCanvas = container.querySelector("canvas");
+  const qrImg = container.querySelector("img");
+
+  if (!qrCanvas && (!qrImg || !qrImg.src)) {
+    alert("⚠️ Kode QR belum selesai dimuat. Silakan tunggu sebentar.");
+    return;
+  }
+
+  // Buat canvas gambar estetik untuk disimpan ke galeri
+  const exportCanvas = document.createElement("canvas");
+  const ctx = exportCanvas.getContext("2d");
+  exportCanvas.width = 320;
+  exportCanvas.height = 420;
+
+  // Background putih bersih dengan border halus
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, 320, 420);
+
+  // Header Title
+  ctx.fillStyle = "#0f172a";
+  ctx.font = "bold 16px sans-serif";
+  ctx.textAlign = "center";
+  ctx.fillText("QRIS Toko Math315", 160, 32);
+
+  ctx.fillStyle = "#64748b";
+  ctx.font = "11px sans-serif";
+  ctx.fillText("Scan / Upload dari Galeri E-Wallet", 160, 50);
+
+  // Gambar QR Code di tengah
+  const drawQR = (source) => {
+    ctx.drawImage(source, 70, 68, 180, 180);
+
+    // Box Nominal
+    ctx.fillStyle = "#f1f5f9";
+    ctx.fillRect(20, 262, 280, 64);
+
+    ctx.fillStyle = "#0284c7";
+    ctx.font = "bold 20px sans-serif";
+    ctx.fillText(formatRupiah(currentQrisAmount), 160, 292);
+
+    ctx.fillStyle = "#64748b";
+    ctx.font = "11px monospace";
+    ctx.fillText(currentInvoiceNo || "INV-QRIS-DANA", 160, 314);
+
+    // Footer Info
+    ctx.fillStyle = "#94a3b8";
+    ctx.font = "10px sans-serif";
+    ctx.fillText("BCA • Mandiri • BRI • DANA • GoPay • OVO", 160, 354);
+    ctx.fillText("1. Buka App E-Wallet > Scan > Pilih Galeri", 160, 374);
+    ctx.fillText("2. Upload foto QR ini untuk menyelesaikan bayar", 160, 390);
+
+    // Eksekusi Download File
+    const link = document.createElement("a");
+    link.download = `QRIS-${currentInvoiceNo || 'Math315'}.png`;
+    link.href = exportCanvas.toDataURL("image/png");
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+    setStatus("✅ Gambar QRIS berhasil diunduh ke galeri! Buka aplikasi e-wallet Anda lalu upload dari galeri.", "success");
+  };
+
+  if (qrCanvas) {
+    drawQR(qrCanvas);
+  } else if (qrImg && qrImg.src) {
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = () => drawQR(img);
+    img.src = qrImg.src;
+  }
+});
+
+// Handler WhatsApp Konfirmasi
+document.getElementById("confirmWaBtn").addEventListener("click", () => {
+  if (!currentUser || !currentInvoiceNo) return;
+  const selectedKey = productEl.value;
+  const product = products[selectedKey] || { name: 'Langganan TKA Premium (1 Bulan)', price: currentQrisAmount };
+  const adminWa = "6282170505306"; // Nomor WhatsApp Admin
+  const isSub = selectedKey === 'premium_1bulan' || (selectedKey && selectedKey.includes('premium'));
+
+  const text = `Halo Admin Portal Matematika, saya sudah membayar melalui QRIS.\n\n` +
+    `📄 *No Invoice:* ${currentInvoiceNo}\n` +
+    `👤 *Nama:* ${nameEl.value.trim() || currentUser.displayName || 'User'}\n` +
+    `📧 *Email:* ${emailEl.value.trim() || currentUser.email || ''}\n` +
+    `📦 *Paket:* ${product.name}\n` +
+    `💰 *Nominal:* ${formatRupiah(currentQrisAmount || product.price)}\n` +
+    `🆔 *UID:* ${currentUser.uid}\n\n` +
+    `Berikut bukti pembayaran (screenshot saya lampirkan). TERIMA KASIH`;
+
+  window.open(`https://wa.me/${adminWa}?text=${encodeURIComponent(text)}`, '_blank');
+});
+
+function validateForm() {
+  const phoneOk = validPhone(phoneEl.value.trim());
+  const productSelected = productEl.value !== "" && productEl.value !== null;
+  const userLoggedIn = currentUser !== null;
+
+  phoneEl.style.borderColor = (!phoneOk && phoneEl.value) ? "#dc3545" : "#e0e0e0";
+}
+
+phoneEl.addEventListener("input", validateForm);
+productEl.addEventListener("change", () => {
+  const selectedKey = productEl.value;
+  const product = products[selectedKey];
+  if (selectedKey && product) {
+    priceEl.innerHTML = `${formatRupiah(product.price)}<br><small>${product.name}</small>`;
+  } else {
+    priceEl.innerHTML = "Rp -";
+  }
+  currentInvoiceNo = null; // reset invoice untuk produk baru
+
+  // Sembunyikan opsi pengiriman fisik jika produk adalah digital (langganan atau token)
+  const isDigital = selectedKey === 'premium_1bulan' || selectedKey.startsWith('token_') || (product && product.type === 'subscription');
+  const shippingToggle = document.getElementById("shippingToggleSection");
+  if (shippingToggle) {
+    shippingToggle.style.display = isDigital ? 'none' : 'block';
+    if (isDigital && needShippingEl && needShippingEl.checked) {
+      needShippingEl.checked = false;
+      document.getElementById("shippingSection").style.display = 'none';
+      currentShippingCost = 0;
+      selectedShippingService = null;
+    }
+  }
+
+  updateQrisDisplay();
+  validateForm();
+});
+
+// ============================================================
+// 🔐 TOMBOL LOGIN GOOGLE
+// ============================================================
+loginBtn.addEventListener('click', async () => {
+  loginBtn.disabled = true;
+  loginBtn.textContent = '⏳ Memproses...';
+  setStatus('⏳ Mengarahkan ke Google...', 'info');
+  try {
+    await loginGoogle();
+  } catch (error) {
+    console.error('❌ Login gagal:', error);
+    let errorMsg = error.message;
+    if (error.code === 'auth/popup-blocked') errorMsg = 'Popup diblokir oleh browser. Izinkan popup untuk situs ini.';
+    else if (error.code === 'auth/popup-closed-by-user') errorMsg = 'Popup ditutup sebelum login selesai. Coba lagi.';
+    setStatus(`❌ ${errorMsg}`, 'error');
+  } finally {
+    loginBtn.disabled = false;
+    loginBtn.textContent = 'Login dengan Google';
+  }
+});
+
+document.getElementById("form").addEventListener("submit", e => e.preventDefault());
+
+// ============================================================
+// 🚀 BUKA / TUTUP CHECKOUT
+// ============================================================
+const viewEl = document.getElementById("checkoutView");
+
+window.bukaCheckout = function (p) {
+  setCheckoutData(p);
+  productEl.disabled = false;
+  currentInvoiceNo = null;
+  currentShippingCost = 0;
+  selectedShippingService = null;
+  document.getElementById("qrisContainer").style.display = 'none';
+  priceEl.innerHTML = "Rp -";
+  viewOpen = true;
+  viewEl.style.display = 'flex';
+  viewEl.scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+  if (currentUser) enableCheckout(currentUser);
+  else { showLoginRequired(); loadProducts(); }
+  const d = window._checkoutData;
+  if (d && d.productId) {
+    setStatus(`📦 Produk yang dipilih: ${d.productName || 'Langganan TKA Premium (1 Bulan)'} - ${formatRupiah(d.price || 10000)}`, "info");
+  }
+};
+
+window.tutupCheckout = function () {
+  viewOpen = false;
+  viewEl.style.display = 'none';
+  document.body.style.overflow = '';
+  if (currentTxListener) { db.ref(`transactions/${currentTxListener}`).off(); currentTxListener = null; }
+};
+
+document.getElementById("backLink").addEventListener("click", e => { e.preventDefault(); window.tutupCheckout(); });
+console.log("🚀 Checkout Math315 (QRIS DANA saja) siap!");
+
+})();
+</script>
+</body>
+</html>

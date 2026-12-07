@@ -1,0 +1,215 @@
+{
+  "judul": "Kumpulan Rumus Matematika SMP/MTs dengan Contoh Soal (mengacu kisi-kisi TKA SMP 2026)",
+  "jumlah_rumus": 155,
+  "catatan": "Rumus ditulis dengan sintaks LaTeX agar dapat dirender KaTeX. Field 'rumus' berisi LaTeX tanpa tanda $; bungkus dengan $...$ saat ditampilkan. Field 'keterangan' dapat berisi $...$ inline. Setiap rumus memiliki 'contoh': soal, langkah (teks + tex), dan jawaban (tex).",
+  "ringkasan_per_elemen": [
+    {
+      "elemen": "Bilangan",
+      "jumlah": 31
+    },
+    {
+      "elemen": "Aljabar",
+      "jumlah": 43
+    },
+    {
+      "elemen": "Geometri dan Pengukuran",
+      "jumlah": 66
+    },
+    {
+      "elemen": "Data dan Peluang",
+      "jumlah": 15
+    }
+  ],
+  "rumus": [
+    {
+      "nomor": 1,
+      "elemen": "Bilangan",
+      "subelemen": "Operasi pecahan",
+      "nama": "Penjumlahan pecahan",
+      "rumus": "\\frac{a}{b} + \\frac{c}{d} = \\frac{ad + bc}{bd}",
+      "keterangan": "Samakan penyebut terlebih dahulu.",
+      "contoh": {
+        "soal": "Hitunglah $\\frac{2}{3} + \\frac{3}{4}$.",
+        "langkah": [
+          {
+            "teks": "Tulis rumus penjumlahan pecahan.",
+            "tex": "\\frac{a}{b} + \\frac{c}{d} = \\frac{ad + bc}{bd}"
+          },
+          {
+            "teks": "Masukkan $a=2$, $b=3$, $c=3$, $d=4$.",
+            "tex": "\\frac{2}{3} + \\frac{3}{4} = \\frac{2 \\times 4 + 3 \\times 3}{3 \\times 4}"
+          },
+          {
+            "teks": "Hitung pembilang dan penyebut.",
+            "tex": "= \\frac{8 + 9}{12} = \\frac{17}{12}"
+          },
+          {
+            "teks": "Ubah ke pecahan campuran.",
+            "tex": "= 1\\frac{5}{12}"
+          }
+        ],
+        "jawaban": "1\\frac{5}{12}"
+      }
+    },
+    {
+      "nomor": 2,
+      "elemen": "Bilangan",
+      "subelemen": "Operasi pecahan",
+      "nama": "Pengurangan pecahan",
+      "rumus": "\\frac{a}{b} - \\frac{c}{d} = \\frac{ad - bc}{bd}",
+      "keterangan": "Samakan penyebut terlebih dahulu.",
+      "contoh": {
+        "soal": "Hitunglah $\\frac{5}{6} - \\frac{1}{4}$.",
+        "langkah": [
+          {
+            "teks": "Tulis rumus pengurangan pecahan.",
+            "tex": "\\frac{a}{b} - \\frac{c}{d} = \\frac{ad - bc}{bd}"
+          },
+          {
+            "teks": "Masukkan $a=5$, $b=6$, $c=1$, $d=4$.",
+            "tex": "\\frac{5}{6} - \\frac{1}{4} = \\frac{5 \\times 4 - 1 \\times 6}{6 \\times 4}"
+          },
+          {
+            "teks": "Hitung.",
+            "tex": "= \\frac{20 - 6}{24} = \\frac{14}{24}"
+          },
+          {
+            "teks": "Sederhanakan dengan membagi 2.",
+            "tex": "= \\frac{7}{12}"
+          }
+        ],
+        "jawaban": "\\frac{7}{12}"
+      }
+    },
+    {
+      "nomor": 3,
+      "elemen": "Bilangan",
+      "subelemen": "Operasi pecahan",
+      "nama": "Perkalian pecahan",
+      "rumus": "\\frac{a}{b} \\times \\frac{c}{d} = \\frac{ac}{bd}",
+      "keterangan": "Pembilang dikali pembilang, penyebut dikali penyebut.",
+      "contoh": {
+        "soal": "Hitunglah $\\frac{3}{5} \\times \\frac{10}{9}$.",
+        "langkah": [
+          {
+            "teks": "Tulis rumus perkalian pecahan.",
+            "tex": "\\frac{a}{b} \\times \\frac{c}{d} = \\frac{ac}{bd}"
+          },
+          {
+            "teks": "Kalikan pembilang dan penyebut.",
+            "tex": "\\frac{3}{5} \\times \\frac{10}{9} = \\frac{3 \\times 10}{5 \\times 9} = \\frac{30}{45}"
+          },
+          {
+            "teks": "Sederhanakan dengan membagi 15.",
+            "tex": "= \\frac{2}{3}"
+          }
+        ],
+        "jawaban": "\\frac{2}{3}"
+      }
+    },
+    {
+      "nomor": 4,
+      "elemen": "Bilangan",
+      "subelemen": "Operasi pecahan",
+      "nama": "Pembagian pecahan",
+      "rumus": "\\frac{a}{b} : \\frac{c}{d} = \\frac{a}{b} \\times \\frac{d}{c} = \\frac{ad}{bc}",
+      "keterangan": "Kalikan dengan kebalikan pecahan pembagi.",
+      "contoh": {
+        "soal": "Hitunglah $\\frac{5}{6} : \\frac{10}{9}$.",
+        "langkah": [
+          {
+            "teks": "Tulis rumus pembagian pecahan.",
+            "tex": "\\frac{a}{b} : \\frac{c}{d} = \\frac{a}{b} \\times \\frac{d}{c}"
+          },
+          {
+            "teks": "Balik pecahan pembagi lalu kalikan.",
+            "tex": "\\frac{5}{6} : \\frac{10}{9} = \\frac{5}{6} \\times \\frac{9}{10} = \\frac{45}{60}"
+          },
+          {
+            "teks": "Sederhanakan dengan membagi 15.",
+            "tex": "= \\frac{3}{4}"
+          }
+        ],
+        "jawaban": "\\frac{3}{4}"
+      }
+    },
+    {
+      "nomor": 5,
+      "elemen": "Bilangan",
+      "subelemen": "Bilangan berpangkat",
+      "nama": "Perkalian pangkat",
+      "rumus": "a^m \\times a^n = a^{m+n}",
+      "keterangan": "Basis sama: pangkat dijumlahkan.",
+      "contoh": {
+        "soal": "Hitunglah $3^4 \\times 3^2$.",
+        "langkah": [
+          {
+            "teks": "Basis sama, jumlahkan pangkatnya.",
+            "tex": "a^m \\times a^n = a^{m+n}"
+          },
+          {
+            "teks": "Masukkan nilai.",
+            "tex": "3^4 \\times 3^2 = 3^{4+2} = 3^6"
+          },
+          {
+            "teks": "Hitung nilai pangkat.",
+            "tex": "3^6 = 729"
+          }
+        ],
+        "jawaban": "729"
+      }
+    },
+    {
+      "nomor": 6,
+      "elemen": "Bilangan",
+      "subelemen": "Bilangan berpangkat",
+      "nama": "Pembagian pangkat",
+      "rumus": "a^m : a^n = a^{m-n}",
+      "keterangan": "Basis sama, $a \\neq 0$: pangkat dikurangkan.",
+      "contoh": {
+        "soal": "Hitunglah $2^9 : 2^5$.",
+        "langkah": [
+          {
+            "teks": "Basis sama, kurangkan pangkatnya.",
+            "tex": "a^m : a^n = a^{m-n}"
+          },
+          {
+            "teks": "Masukkan nilai.",
+            "tex": "2^9 : 2^5 = 2^{9-5} = 2^4"
+          },
+          {
+            "teks": "Hitung nilai pangkat.",
+            "tex": "2^4 = 16"
+          }
+        ],
+        "jawaban": "16"
+      }
+    },
+    {
+      "nomor": 7,
+      "elemen": "Bilangan",
+      "subelemen": "Bilangan berpangkat",
+      "nama": "Pangkat dari pangkat",
+      "rumus": "(a^m)^n = a^{m \\times n}",
+      "keterangan": "Pangkat dikalikan.",
+      "contoh": {
+        "soal": "Hitunglah $(5^2)^3$.",
+        "langkah": [
+          {
+            "teks": "Pangkat dari pangkat dikalikan.",
+            "tex": "(a^m)^n = a^{m \\times n}"
+          },
+          {
+            "teks": "Masukkan nilai.",
+            "tex": "(5^2)^3 = 5^{2 \\times 3} = 5^6"
+          },
+          {
+            "teks": "Hitung nilai pangkat.",
+            "tex": "5^6 = 15.625"
+          }
+        ],
+        "jawaban": "15.625"
+      }
+    }
+  ]
+}
